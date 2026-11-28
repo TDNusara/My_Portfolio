@@ -1,0 +1,45 @@
+import React from 'react';
+import { usePortfolio } from '../../context/PortfolioContext';
+import { Navbar } from '../../components/common/Navbar';
+import { Footer } from '../../components/common/Footer';
+import { HeroSection } from '../../components/public/HeroSection';
+import { AboutSection } from '../../components/public/AboutSection';
+import { SkillsSection } from '../../components/public/SkillsSection';
+import { ProjectsSection } from '../../components/public/ProjectsSection';
+import { ExperienceSection } from '../../components/public/ExperienceSection';
+import { EducationSection } from '../../components/public/EducationSection';
+import { AchievementsSection } from '../../components/public/AchievementsSection';
+import { CertificationsSection } from '../../components/public/CertificationsSection';
+import { ContactSection } from '../../components/public/ContactSection';
+
+export const HomePage: React.FC = () => {
+  const {
+    profile,
+    projects,
+    skills,
+    experiences,
+    educations,
+    certifications,
+    achievements,
+  } = usePortfolio();
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 flex flex-col">
+      <Navbar />
+
+      <main className="flex-1">
+        <HeroSection profile={profile} />
+        <AboutSection profile={profile} />
+        <SkillsSection skills={skills} />
+        <ProjectsSection projects={projects} />
+        <ExperienceSection experiences={experiences} />
+        <EducationSection educations={educations} />
+        <AchievementsSection achievements={achievements} />
+        <CertificationsSection certifications={certifications} />
+        <ContactSection profile={profile} />
+      </main>
+
+      <Footer />
+    </div>
+  );
+};
