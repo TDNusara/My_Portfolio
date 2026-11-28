@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  username     String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admins")
+}
+
+model Profile {
+  id           String   @id @default(uuid())
+  fullName     String
+  brandName    String   @default("NSR")
+  headline     String
+  shortBio     String
+  fullBio      String
+  location     String
+  email        String
+  phone        String?
+  avatarUrl    String?
+  resumeUrl    String?
+  githubUrl    String?
+  linkedinUrl  String?
+  twitterUrl   String?
+  openForWork  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+model Project {
+  id           String              @id @default(uuid())
+  title        String
+  slug         String              @unique
+  shortDesc    String
+  fullDesc     String
+  category     String
+  projectRole  String              @default("Full-Stack Developer")
+  imageUrl     String?
+  githubUrl    String?
+  liveDemoUrl  String?
+  startDate    DateTime?
+  endDate      DateTime?
+  isFeatured   Boolean             @default(false)
+  status       String              @default("Completed") // "Completed", "In Progress", "Planned"
+  displayOrder Int                 @default(0)
+  technologies ProjectTechnology[]
+  features     ProjectFeature[]
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@map("projects")
+}
+
+model ProjectTechnology {
+  id        String  @id @default(uuid())
+  name      String
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_technologies")
+}
+
+model ProjectFeature {
+  id          String  @id @default(uuid())
+  title       String
+  description String?
+  projectId   String
+  project     Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId])
+  @@map("project_features")
+}
+
+model Skill {
+  id           String   @id @default(uuid())
+  name         String
+  category     String   // "Frontend", "Backend", "Databases", "DevOps & Cloud", "Tools", "Soft Skills"
+  proficiency  Int      @default(80) // 1 - 100
+  icon         String?
+  isFeatured   Boolean  @default(false)
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("skills")
+}
+
+model Experience {
+  id               String    @id @default(uuid())
+  organization     String
+  position         String
+  location         String?
+  employmentType   String    @default("Full-time") // "Internship", "Full-time", "Part-time", "Freelance"
+  description      String
+  responsibilities String?   // Markdown or JSON string of key responsibilities
+  logoUrl          String?
+  startDate        DateTime
+  endDate          DateTime?
+  isCurrent        Boolean   @default(false)
+  displayOrder     Int       @default(0)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@map("experiences")
+}
+
+model Education {
+  id                 String    @id @default(uuid())
+  institution        String
+  degree             String
+  fieldOfStudy       String
+  grade              String?
+  startDate          DateTime
+  endDate            DateTime?
+  expectedGraduation String?
+  description        String?
+  location           String?
+  displayOrder       Int       @default(0)
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@map("educations")
+}
+
+model Certification {
+  id             String    @id @default(uuid())
+  name           String
+  issuingOrg     String
+  issueDate      DateTime
+  expiryDate     DateTime?
+  credentialId   String?
+  credentialUrl  String?
+  certificateUrl String?
+  displayOrder   Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@map("certifications")
+}
+
+model Achievement {
+  id           String   @id @default(uuid())
+  title        String
+  category     String   // "Karate", "Sports", "Academic", "Leadership", "Competitions", "Awards"
+  dateAchieved DateTime
+  description  String
+  evidenceUrl  String?
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("achievements")
+}
+
+model ContactMessage {
+  id          String   @id @default(uuid())
+  senderName  String
+  senderEmail String
+  subject     String
+  message     String
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@map("contact_messages")
+}
