@@ -4,13 +4,13 @@ export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:50
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 10000,
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
   },
 });
 
-// Interceptor to automatically attach JWT token for admin endpoints
+// Interceptor to attach JWT token for admin endpoints
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('nsr_admin_token');
   if (token && config.headers) {
@@ -32,4 +32,67 @@ export const PortfolioAPI = {
   getAchievements: (category?: string) => api.get('/achievements', { params: { category } }).then((r) => r.data.data),
   sendMessage: (payload: { senderName: string; senderEmail: string; subject: string; message: string }) =>
     api.post('/messages', payload).then((r) => r.data),
+};
+
+// Admin Authentication API
+export const AuthAPI = {
+  login: (credentials: { usernameOrEmail: string; password: string }) =>
+    api.post('/auth/login', credentials).then((r) => r.data),
+  getMe: () => api.get('/auth/me').then((r) => r.data.data),
+  updatePassword: (payload: { currentPassword: string; newPassword: string }) =>
+    api.put('/auth/password', payload).then((r) => r.data),
+};
+
+// Admin Management APIs
+export const AdminAPI = {
+  getStats: () => api.get('/admin/stats').then((r) => r.data.data),
+
+  // Profile Management
+  updateProfile: (data: any) => api.put('/profile', data).then((r) => r.data.data),
+
+  // Project Management
+  createProject: (data: any) => api.post('/projects', data).then((r) => r.data.data),
+  updateProject: (id: string, data: any) => api.put(`/projects/${id}`, data).then((r) => r.data.data),
+  deleteProject: (id: string) => api.delete(`/projects/${id}`).then((r) => r.data),
+
+  // Skills Management
+  createSkill: (data: any) => api.post('/skills', data).then((r) => r.data.data),
+  updateSkill: (id: string, data: any) => api.put(`/skills/${id}`, data).then((r) => r.data.data),
+  deleteSkill: (id: string) => api.delete(`/skills/${id}`).then((r) => r.data),
+
+  // Experience Management
+  createExperience: (data: any) => api.post('/experience', data).then((r) => r.data.data),
+  updateExperience: (id: string, data: any) => api.put(`/experience/${id}`, data).then((r) => r.data.data),
+  deleteExperience: (id: string) => api.delete(`/experience/${id}`).then((r) => r.data),
+
+  // Education Management
+  createEducation: (data: any) => api.post('/education', data).then((r) => r.data.data),
+  updateEducation: (id: string, data: any) => api.put(`/education/${id}`, data).then((r) => r.data.data),
+  deleteEducation: (id: string) => api.delete(`/education/${id}`).then((r) => r.data),
+
+  // Certifications Management
+  createCertification: (data: any) => api.post('/certifications', data).then((r) => r.data.data),
+  updateCertification: (id: string, data: any) => api.put(`/certifications/${id}`, data).then((r) => r.data.data),
+  deleteCertification: (id: string) => api.delete(`/certifications/${id}`).then((r) => r.data),
+
+  // Achievements Management
+  createAchievement: (data: any) => api.post('/achievements', data).then((r) => r.data.data),
+  updateAchievement: (id: string, data: any) => api.put(`/achievements/${id}`, data).then((r) => r.data.data),
+  deleteAchievement: (id: string) => api.delete(`/achievements/${id}`).then((r) => r.data),
+
+  // Messages Management
+  getMessages: (params?: { isRead?: boolean }) => api.get('/messages', { params }).then((r) => r.data.data),
+  markMessageRead: (id: string, isRead: boolean) => api.patch(`/messages/${id}/read`, { isRead }).then((r) => r.data.data),
+  deleteMessage: (id: string) => api.delete(`/messages/${id}`).then((r) => r.data),
+
+  // Media File Upload
+  uploadImage: (file: File) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    return api
+      .post('/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      })
+      .then((r) => r.data.data);
+  },
 };
