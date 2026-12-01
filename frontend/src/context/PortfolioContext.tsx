@@ -21,12 +21,12 @@ const initialProfile: Profile = {
   fullBio:
     'I am Nusara Nuwanupul, a dedicated Computer Science undergraduate based in Matara, Sri Lanka, pursuing my BSc in Computer Science and Technology at Uva Wellassa University (Expected 2027).\n\nMy journey in technology revolves around architecting robust web applications, crafting intuitive user experiences, and exploring modern backend distributed systems. Alongside engineering, my background as a Karate player instills immense discipline, consistency, and a growth mindset in everything I build.',
   location: 'Matara, Sri Lanka',
-  email: 'nusaranuwanupul@gmail.com',
-  phone: null,
+  email: 'nusarabiz@gmail.com',
+  phone: "+94771497641",
   avatarUrl: null,
   resumeUrl: null,
-  githubUrl: 'https://github.com/nusaranuwanupul',
-  linkedinUrl: 'https://linkedin.com/in/nusaranuwanupul',
+  githubUrl: 'https://github.com/TDNusara',
+  linkedinUrl: 'www.linkedin.com/in/nusara-nuwanupul',
   twitterUrl: null,
   openForWork: true,
 };
@@ -154,7 +154,7 @@ const PortfolioContext = createContext<PortfolioContextType>({
   certifications: [],
   achievements: initialAchievements,
   loading: false,
-  refreshData: async () => {},
+  refreshData: async () => { },
 });
 
 export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
