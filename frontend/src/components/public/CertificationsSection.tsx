@@ -1,6 +1,7 @@
 import React from 'react';
 import { Award, Calendar, ExternalLink } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
 import { Certification } from '../../types/portfolio';
 
 interface CertificationsSectionProps {
@@ -20,11 +21,11 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certifications.map((cert) => (
-            <div
-              key={cert.id}
-              className="p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 transition-all flex flex-col justify-between"
-            >
+          {certifications.map((cert, idx) => (
+            <Reveal key={cert.id} delay={Math.min(idx * 80, 320)} className="flex">
+              <div
+                className="w-full p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
+              >
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="p-3 rounded-2xl bg-brand-500/10 text-brand-500 border border-brand-500/20">
@@ -67,7 +68,8 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                   </a>
                 )}
               </div>
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
