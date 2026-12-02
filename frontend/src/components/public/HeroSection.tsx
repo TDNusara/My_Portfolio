@@ -8,10 +8,11 @@ interface HeroSectionProps {
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
   const fullName = profile?.fullName || 'Nusara Nuwanupul';
-  const headline = profile?.headline || 'Computer Science Undergraduate & Full-Stack Developer';
+  const headline = profile?.headline || 'Full-Stack Developer & Software Engineer | CS Undergraduate';
   const location = profile?.location || 'Matara, Sri Lanka';
-  const githubUrl = profile?.githubUrl || 'https://github.com/nusaranuwanupul';
-  const linkedinUrl = profile?.linkedinUrl || 'https://linkedin.com/in/nusaranuwanupul';
+  const githubUrl = profile?.githubUrl || 'https://github.com/TDNusara';
+  const rawLinkedin = profile?.linkedinUrl || 'https://www.linkedin.com/in/nusara-nuwanupul';
+  const linkedinUrl = rawLinkedin.startsWith('http') ? rawLinkedin : `https://${rawLinkedin}`;
 
   return (
     <section className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
@@ -26,7 +27,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
             {/* Status pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-brand-600 dark:text-brand-300 bg-brand-500/10 border border-brand-500/20 mb-6 backdrop-blur-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Available for Opportunities</span>
+              <span>Seeking Full-Stack & SWE Roles</span>
               <span className="text-slate-400 dark:text-slate-600">|</span>
               <span className="flex items-center gap-1 text-slate-600 dark:text-slate-400">
                 <MapPin className="w-3 h-3 text-brand-500" />
@@ -43,12 +44,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
             </p>
 
             <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              BSc in Computer Science and Technology undergraduate at{' '}
-              <strong className="text-slate-800 dark:text-slate-200 font-semibold">
-                Uva Wellassa University
-              </strong>{' '}
-              (Expected 2027). Architecting modern web systems with React, Node.js, and PostgreSQL —
-              bringing the discipline of a Karate player and the curiosity of a traveler into every line of code.
+              {profile?.shortBio || (
+                <>
+                  Computer Science and Technology undergraduate at{' '}
+                  <strong className="text-slate-800 dark:text-slate-200 font-semibold">
+                    Uva Wellassa University
+                  </strong>{' '}
+                  (Expected 2027) with a strong interest in software engineering and full-stack web development. I enjoy building practical, user-focused applications and turning ideas into functional software.
+                </>
+              )}
             </p>
 
             {/* CTAs and Links */}
@@ -93,18 +97,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
             {/* Quick tags */}
             <div className="mt-10 pt-8 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-mono text-slate-600 dark:text-slate-400">
-              <span className="text-slate-400">Identity:</span>
+              <span className="text-slate-400">Focus:</span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60">
-                Full-Stack Developer
+                Full-Stack Development
               </span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60">
-                CS Undergraduate
+                Software Engineering
               </span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60">
-                🥋 Karate Athlete
+                REST APIs & Databases
               </span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60">
-                ✈️ Traveler
+                IEEE RAS Webmaster
               </span>
             </div>
           </div>
@@ -139,18 +143,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200/80 dark:border-slate-800/80 space-y-2 text-slate-700 dark:text-slate-300">
                     <p><span className="text-accent-purple font-semibold">name</span>: <span className="text-emerald-500">'Nusara Nuwanupul'</span>,</p>
-                    <p><span className="text-accent-purple font-semibold">brand</span>: <span className="text-brand-400">'NSR'</span>,</p>
+                    <p><span className="text-accent-purple font-semibold">targetRole</span>: <span className="text-brand-400">'Full-Stack / Software Engineer'</span>,</p>
                     <p><span className="text-accent-purple font-semibold">university</span>: <span className="text-emerald-500">'Uva Wellassa University'</span>,</p>
                     <p><span className="text-accent-purple font-semibold">degree</span>: <span className="text-emerald-500">'BSc in Computer Science & Technology'</span>,</p>
                     <p><span className="text-accent-purple font-semibold">gradYear</span>: <span className="text-amber-400">2027</span>,</p>
                     <p><span className="text-accent-purple font-semibold">location</span>: <span className="text-emerald-500">'Matara, Sri Lanka'</span>,</p>
                     <p><span className="text-accent-purple font-semibold">coreStack</span>: [
                       <span className="text-brand-400">'React'</span>,{' '}
+                      <span className="text-brand-400">'Next.js'</span>,{' '}
                       <span className="text-brand-400">'Node'</span>,{' '}
-                      <span className="text-brand-400">'Postgres'</span>,{' '}
                       <span className="text-brand-400">'TS'</span>
                     ],</p>
-                    <p><span className="text-accent-purple font-semibold">mindset</span>: <span className="text-emerald-400">'Disciplined • Curious • Scalable'</span></p>
+                    <p><span className="text-accent-purple font-semibold">status</span>: <span className="text-emerald-400">'Open for SWE & Full-Stack Roles'</span></p>
                   </div>
 
                   <div className="flex items-center justify-between pt-2 text-xs text-slate-500 dark:text-slate-400">
