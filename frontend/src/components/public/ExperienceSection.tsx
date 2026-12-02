@@ -1,6 +1,7 @@
 import React from 'react';
 import { Briefcase, Calendar, MapPin } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
 import { Experience } from '../../types/portfolio';
 
 interface ExperienceSectionProps {
@@ -18,20 +19,22 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
         />
 
         {experiences.length === 0 ? (
-          <div className="text-center py-12 max-w-xl mx-auto rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 p-8">
-            <Briefcase className="w-10 h-10 text-brand-500 mx-auto mb-3" />
-            <h4 className="font-bold text-slate-800 dark:text-slate-200">Continuous Growth & Projects</h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
-              Active in collaborative university projects and full-stack system development. Experience records can be managed dynamically through the Admin Panel.
-            </p>
-          </div>
+          <Reveal>
+            <div className="text-center py-12 max-w-xl mx-auto rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 p-8">
+              <Briefcase className="w-10 h-10 text-brand-500 mx-auto mb-3" />
+              <h4 className="font-bold text-slate-800 dark:text-slate-200">Continuous Growth & Projects</h4>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">
+                Active in collaborative university projects and full-stack system development. Experience records can be managed dynamically through the Admin Panel.
+              </p>
+            </div>
+          </Reveal>
         ) : (
           <div className="max-w-3xl mx-auto space-y-6">
-            {experiences.map((exp) => (
-              <div
-                key={exp.id}
-                className="relative p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 transition-all shadow-sm"
-              >
+            {experiences.map((exp, idx) => (
+              <Reveal key={exp.id} direction={idx % 2 === 0 ? 'right' : 'left'} delay={idx * 90}>
+                <div
+                  className="relative p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 shadow-sm"
+                >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                   <div>
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -77,7 +80,8 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
                     {exp.responsibilities}
                   </div>
                 )}
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         )}
