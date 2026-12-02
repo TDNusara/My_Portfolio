@@ -46,10 +46,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
     }
   };
 
-  const email = profile?.email || 'nusaranuwanupul@gmail.com';
+  const email = profile?.email || 'nusarabiz@gmail.com';
   const location = profile?.location || 'Matara, Sri Lanka';
-  const github = profile?.githubUrl || 'https://github.com/nusaranuwanupul';
-  const linkedin = profile?.linkedinUrl || 'https://linkedin.com/in/nusaranuwanupul';
+  const github = profile?.githubUrl || 'https://github.com/TDNusara';
+  const rawLinkedin = profile?.linkedinUrl || 'https://www.linkedin.com/in/nusara-nuwanupul';
+  const linkedin = rawLinkedin.startsWith('http') ? rawLinkedin : `https://${rawLinkedin}`;
 
   return (
     <section id="contact" className="py-24">
@@ -57,7 +58,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
         <SectionHeading
           badge="LET'S CONNECT"
           title="Get In Touch"
-          subtitle="Interested in collaborating, hiring, or discussing software projects? Send a message directly."
+          subtitle="Hiring for a Full-Stack Developer or Software Engineering role? Feel free to reach out to discuss opportunities or technical collaborations."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
@@ -68,7 +69,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                 Contact Information
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                Whether you have an inquiry, potential internship opportunity, or project idea, I'm always open to connecting.
+                Actively seeking Full-Stack Development and Software Engineering roles (remote, hybrid, or onsite). Open to interviews, internships, and engineering collaborations.
               </p>
 
               <div className="space-y-4 text-sm">
@@ -181,7 +182,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     required
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Project Inquiry / Job Opportunity / Collaboration"
+                    placeholder="Software Engineering Role / Full-Stack Opportunity / Inquiry"
                     className="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-[#070A12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 transition-all"
                   />
                 </div>
