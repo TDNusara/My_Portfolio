@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Github, ExternalLink, Sparkles, FolderGit2 } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
 import { Project } from '../../types/portfolio';
 import { ProjectModal } from './ProjectModal';
 
@@ -72,10 +73,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, idx) => (
+              <Reveal key={project.id} delay={Math.min(idx * 90, 360)} className="flex">
               <div
-                key={project.id}
-                className="group relative rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800/90 overflow-hidden hover:border-brand-500/50 hover:shadow-xl hover:shadow-brand-500/5 transition-all duration-300 flex flex-col"
+                className="group relative w-full rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800/90 overflow-hidden hover:border-brand-500/50 hover:shadow-xl hover:shadow-brand-500/10 hover:-translate-y-1.5 transition-all duration-300 flex flex-col"
               >
                 {/* Project Image */}
                 <div
@@ -182,6 +183,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
                   </div>
                 </div>
               </div>
+              </Reveal>
             ))}
           </div>
         )}
