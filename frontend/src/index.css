@@ -30,6 +30,8 @@
 
 .gradient-text {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-accent-cyan to-accent-purple;
+  background-size: 200% auto;
+  animation: gradient-x 6s ease infinite;
 }
 
 .glass-panel {
@@ -55,4 +57,206 @@
 }
 .glow-border:hover::before {
   opacity: 1;
+}
+
+/* Architectural grid + horizontal panning hero background */
+.bg-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.dark .bg-hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(6, 182, 212, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.09) 1px, transparent 1px);
+}
+
+@keyframes grid-pan-x {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 96px 0px;
+  }
+}
+
+.hero-grid-pan-x {
+  animation: grid-pan-x 7s linear infinite;
+}
+
+.hero-grid-mask {
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 42%, #000 45%, transparent 100%);
+}
+
+/* Horizontal sweeping light beams */
+@keyframes beam-sweep-right {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes beam-sweep-left {
+  0% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+}
+
+.hero-beam-x {
+  animation: beam-sweep-right 7.5s ease-in-out infinite;
+}
+
+.hero-beam-x-reverse {
+  animation: beam-sweep-left 9.5s ease-in-out 2s infinite;
+}
+
+@keyframes sway-x {
+  0%, 100% {
+    transform: translateX(-24px);
+  }
+  50% {
+    transform: translateX(24px);
+  }
+}
+
+.hero-sway-x {
+  animation: sway-x 8s ease-in-out infinite;
+}
+
+@keyframes heading-beam-move {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.heading-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #22d3ee, #a855f7, transparent);
+  animation: heading-beam-move 3.2s ease-in-out infinite;
+}
+
+/* Smooth skill bar moving shimmer */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.skill-bar-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.skill-bar-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2.6s infinite;
+}
+
+/* Pause marquee on hover */
+.marquee-wrapper:hover .animate-marquee,
+.marquee-wrapper:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Hero entrance animation (uses animation-fill-mode: both so elements never stay hidden) */
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-slide-right {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-slide-left {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-fade-up {
+  animation: hero-fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-slide-right {
+  animation: hero-slide-right 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-slide-left {
+  animation: hero-slide-left 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-fade-up,
+  .hero-slide-right,
+  .hero-slide-left {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
