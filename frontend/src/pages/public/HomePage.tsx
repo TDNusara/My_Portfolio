@@ -1,8 +1,11 @@
 import React from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
 import { Navbar } from '../../components/common/Navbar';
+import { ScrollProgress } from '../../components/common/ScrollProgress';
+import { ScrollToTop } from '../../components/common/ScrollToTop';
 import { Footer } from '../../components/common/Footer';
 import { HeroSection } from '../../components/public/HeroSection';
+import { TechMarquee } from '../../components/public/TechMarquee';
 import { AboutSection } from '../../components/public/AboutSection';
 import { SkillsSection } from '../../components/public/SkillsSection';
 import { ProjectsSection } from '../../components/public/ProjectsSection';
@@ -25,10 +28,12 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 flex flex-col">
+      <ScrollProgress />
       <Navbar />
 
       <main className="flex-1">
         <HeroSection profile={profile} />
+        <TechMarquee />
         <AboutSection profile={profile} />
         <ProjectsSection projects={projects} />
         <SkillsSection skills={skills} />
@@ -40,6 +45,7 @@ export const HomePage: React.FC = () => {
       </main>
 
       <Footer />
+      <ScrollToTop />
     </div>
   );
 };
