@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Trophy, Calendar, ExternalLink, ShieldCheck } from 'lucide-react';
+import { Trophy, Calendar, ExternalLink } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
 import { Achievement } from '../../types/portfolio';
 
 interface AchievementsSectionProps {
@@ -54,11 +55,11 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ achiev
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((item) => (
-              <div
-                key={item.id}
-                className="p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:shadow-lg transition-all flex flex-col justify-between"
-              >
+            {filtered.map((item, idx) => (
+              <Reveal key={item.id} delay={Math.min(idx * 80, 320)} className="flex">
+                <div
+                  className="w-full p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
+                >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20">
@@ -101,7 +102,8 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ achiev
                     </a>
                   )}
                 </div>
-              </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         )}
