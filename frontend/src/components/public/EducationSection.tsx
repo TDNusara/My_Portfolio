@@ -1,6 +1,7 @@
 import React from 'react';
-import { GraduationCap, Calendar, MapPin, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, Calendar, MapPin } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
 import { Education } from '../../types/portfolio';
 
 interface EducationSectionProps {
@@ -18,11 +19,11 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ educations }
         />
 
         <div className="max-w-3xl mx-auto space-y-6">
-          {educations.map((edu) => (
-            <div
-              key={edu.id}
-              className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/50 transition-all"
-            >
+          {educations.map((edu, idx) => (
+            <Reveal key={edu.id} direction={idx % 2 === 0 ? 'left' : 'right'} delay={idx * 90}>
+              <div
+                className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/50 hover:-translate-y-1 hover:shadow-lg transition-all duration-300"
+              >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                 <div className="flex items-start gap-3">
                   <div className="p-3 rounded-2xl bg-brand-500/10 text-brand-500 border border-brand-500/20 shrink-0">
@@ -64,7 +65,8 @@ export const EducationSection: React.FC<EducationSectionProps> = ({ educations }
                   {edu.description}
                 </p>
               )}
-            </div>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
