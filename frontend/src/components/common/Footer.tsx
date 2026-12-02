@@ -36,8 +36,8 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2 text-sm">
               <li><a href="#about" className="hover:text-brand-500 transition-colors">About Me</a></li>
-              <li><a href="#skills" className="hover:text-brand-500 transition-colors">Technical Skills</a></li>
               <li><a href="#projects" className="hover:text-brand-500 transition-colors">Featured Projects</a></li>
+              <li><a href="#skills" className="hover:text-brand-500 transition-colors">Technical Skills</a></li>
               <li><a href="#experience" className="hover:text-brand-500 transition-colors">Experience & Education</a></li>
               <li><a href="#achievements" className="hover:text-brand-500 transition-colors">Achievements</a></li>
             </ul>

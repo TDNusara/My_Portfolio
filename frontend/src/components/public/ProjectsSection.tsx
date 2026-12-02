@@ -36,7 +36,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
       : projects.filter((p) => p.category.toLowerCase() === selectedCategory.toLowerCase());
 
   return (
-    <section id="projects" className="py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60">
+    <section id="projects" className="py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="PORTFOLIO HIGHLIGHTS"

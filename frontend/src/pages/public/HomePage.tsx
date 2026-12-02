@@ -30,8 +30,8 @@ export const HomePage: React.FC = () => {
       <main className="flex-1">
         <HeroSection profile={profile} />
         <AboutSection profile={profile} />
-        <SkillsSection skills={skills} />
         <ProjectsSection projects={projects} />
+        <SkillsSection skills={skills} />
         <ExperienceSection experiences={experiences} />
         <EducationSection educations={educations} />
         <AchievementsSection achievements={achievements} />
