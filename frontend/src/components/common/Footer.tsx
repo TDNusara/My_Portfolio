@@ -2,8 +2,16 @@ import React from 'react';
 import { Github, Linkedin, Mail, MapPin, Heart, Shield } from 'lucide-react';
 import { Logo } from './Logo';
 import { Link } from 'react-router-dom';
+import { usePortfolio } from '../../context/PortfolioContext';
 
 export const Footer: React.FC = () => {
+  const { profile } = usePortfolio();
+  const githubUrl = profile?.githubUrl || 'https://github.com/TDNusara';
+  const rawLinkedin = profile?.linkedinUrl || 'https://www.linkedin.com/in/nusara-nuwanupul';
+  const linkedinUrl = rawLinkedin.startsWith('http') ? rawLinkedin : `https://${rawLinkedin}`;
+  const email = profile?.email || 'nusarabiz@gmail.com';
+  const location = profile?.location || 'Matara, Sri Lanka';
+
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#070A12] text-slate-600 dark:text-slate-400 py-12 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -12,12 +20,12 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-2">
             <Logo />
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
-              Computer Science Undergraduate at Uva Wellassa University & Full-Stack Developer.
-              Building high-performance, resilient web solutions with discipline and passion.
+              Full-Stack Developer & Computer Science Undergraduate at Uva Wellassa University.
+              Actively seeking Software Engineering and Full-Stack Development opportunities.
             </p>
             <div className="flex items-center gap-2 mt-4 text-xs font-mono text-slate-500">
               <MapPin className="w-3.5 h-3.5 text-brand-500" />
-              <span>Matara, Sri Lanka</span>
+              <span>{location}</span>
             </div>
           </div>
 
@@ -42,7 +50,7 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="flex items-center gap-3 mb-6">
               <a
-                href="https://github.com/nusaranuwanupul"
+                href={githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-500 transition-all"
@@ -51,7 +59,7 @@ export const Footer: React.FC = () => {
                 <Github className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com/in/nusaranuwanupul"
+                href={linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-500 transition-all"
@@ -60,7 +68,7 @@ export const Footer: React.FC = () => {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href="mailto:nusaranuwanupul@gmail.com"
+                href={`mailto:${email}`}
                 className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-brand-500 transition-all"
                 aria-label="Email"
               >
