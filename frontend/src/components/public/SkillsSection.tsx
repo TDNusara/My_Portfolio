@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
 import { Skill } from '../../types/portfolio';
 import { Code, Database, Server, Cloud, Wrench, Heart } from 'lucide-react';
 
@@ -58,33 +59,32 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
 
         {/* Skills grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-          {filteredSkills.map((skill) => (
-            <div
-              key={skill.id || skill.name}
-              className="p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-500/5 transition-all group"
-            >
-              <div className="flex items-center justify-between mb-3">
-                <span className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">
-                  {skill.name}
-                </span>
-                <span className="text-xs font-mono font-semibold text-brand-600 dark:text-brand-400">
-                  {skill.proficiency}%
-                </span>
-              </div>
+          {filteredSkills.map((skill, idx) => (
+            <Reveal key={skill.id || skill.name} delay={Math.min(idx * 40, 320)} duration={480}>
+              <div className="p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:shadow-lg hover:shadow-brand-500/5 hover:-translate-y-1 transition-all duration-300 group">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-500 transition-colors">
+                    {skill.name}
+                  </span>
+                  <span className="text-xs font-mono font-semibold text-brand-600 dark:text-brand-400">
+                    {skill.proficiency}%
+                  </span>
+                </div>
 
-              {/* Category tag */}
-              <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 mb-3">
-                {skill.category}
-              </div>
+                {/* Category tag */}
+                <div className="text-[11px] font-mono text-slate-400 dark:text-slate-500 mb-3">
+                  {skill.category}
+                </div>
 
-              {/* Progress bar */}
-              <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-brand-500 to-accent-purple transition-all duration-700 ease-out"
-                  style={{ width: `${skill.proficiency}%` }}
-                />
+                {/* Progress bar */}
+                <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-gradient-to-r from-brand-500 to-accent-purple skill-bar-shimmer transition-all duration-700 ease-out"
+                    style={{ width: `${skill.proficiency}%` }}
+                  />
+                </div>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
