@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Github, Linkedin } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
+import { Reveal } from '../common/Reveal';
 import { PortfolioAPI } from '../../services/api';
 import { Profile } from '../../types/portfolio';
 
@@ -63,8 +64,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
           {/* Left: Contact Info Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm">
+          <Reveal direction="right" delay={80} className="lg:col-span-5 space-y-6">
+            <div className="p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/40 transition-all duration-300">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
                 Contact Information
               </h3>
@@ -120,10 +121,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right: Interactive Contact Form */}
-          <div className="lg:col-span-7">
+          <Reveal direction="left" delay={160} className="lg:col-span-7">
             <div className="p-8 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm">
               <form onSubmit={handleSubmit} className="space-y-5">
                 {success && (
@@ -218,7 +219,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                 </button>
               </form>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
