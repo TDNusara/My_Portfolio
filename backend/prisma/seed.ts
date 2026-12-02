@@ -35,18 +35,18 @@ async function main() {
   const profileData = {
     fullName: 'Nusara Nuwanupul',
     brandName: 'NSR',
-    headline: 'Computer Science Undergraduate & Full-Stack Developer',
+    headline: 'Full-Stack Developer & Software Engineer | CS Undergraduate',
     shortBio:
-      'Passionate Computer Science undergraduate at Uva Wellassa University with a strong foundation in modern full-stack engineering, scalable architecture, and problem-solving. Karate practitioner and avid traveler bringing disciplined focus and resilience to software development.',
+      'Computer Science and Technology undergraduate at Uva Wellassa University seeking Full-Stack Developer and Software Engineering roles. Experienced in building practical, user-focused web applications, REST APIs, and database-driven systems using React, Next.js, TypeScript, Node.js, Java, and Python.',
     fullBio:
-      'I am Nusara Nuwanupul, a dedicated Computer Science undergraduate based in Matara, Sri Lanka, pursuing my BSc in Computer Science and Technology at Uva Wellassa University (Expected 2027).\n\nMy journey in technology revolves around architecting robust web applications, crafting intuitive user experiences, and exploring modern backend distributed systems. Alongside engineering, my background as a Karate player instills immense discipline, consistency, and a growth mindset in everything I build. When I am not coding, I explore new destinations and immerse myself in community learning.',
+      'I’m a Computer Science and Technology undergraduate at Uva Wellassa University (Expected Graduation: 2027), based in Matara, Sri Lanka, focused on launching my career in Software Engineering and Full-Stack Web Development.\n\nThrough university and personal software projects, I have gained hands-on experience across the full development lifecycle — designing responsive frontend interfaces with React, Next.js, TypeScript, JavaScript, and Tailwind CSS, developing backend services and REST APIs with Node.js, PHP, Java, and Python, and modeling relational and NoSQL databases with PostgreSQL, MongoDB, and MySQL alongside Git/GitHub, Docker, AWS, and Firebase.\n\nI am actively looking for Full-Stack Developer and Software Engineering opportunities (internships or associate/junior roles) where I can solve real-world engineering problems, write maintainable code, and grow alongside experienced engineering teams.',
     location: 'Matara, Sri Lanka',
-    email: 'nusaranuwanupul@gmail.com',
-    phone: '+94 7X XXX XXXX',
+    email: 'nusarabiz@gmail.com',
+    phone: '+94771497641',
     avatarUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80',
     resumeUrl: '',
-    githubUrl: 'https://github.com/nusaranuwanupul',
-    linkedinUrl: 'https://linkedin.com/in/nusaranuwanupul',
+    githubUrl: 'https://github.com/TDNusara',
+    linkedinUrl: 'https://www.linkedin.com/in/nusara-nuwanupul',
     twitterUrl: '',
     openForWork: true,
   };
@@ -67,11 +67,12 @@ async function main() {
   const skillsList = [
     // Frontend
     { name: 'React', category: 'Frontend', proficiency: 90, icon: 'React', isFeatured: true, displayOrder: 1 },
-    { name: 'TypeScript', category: 'Frontend', proficiency: 85, icon: 'TypeScript', isFeatured: true, displayOrder: 2 },
-    { name: 'JavaScript', category: 'Frontend', proficiency: 92, icon: 'JavaScript', isFeatured: true, displayOrder: 3 },
-    { name: 'Tailwind CSS', category: 'Frontend', proficiency: 92, icon: 'Tailwind', isFeatured: true, displayOrder: 4 },
-    { name: 'HTML5', category: 'Frontend', proficiency: 95, icon: 'HTML5', isFeatured: false, displayOrder: 5 },
-    { name: 'CSS3', category: 'Frontend', proficiency: 90, icon: 'CSS3', isFeatured: false, displayOrder: 6 },
+    { name: 'Next.js', category: 'Frontend', proficiency: 85, icon: 'NextJS', isFeatured: true, displayOrder: 2 },
+    { name: 'TypeScript', category: 'Frontend', proficiency: 85, icon: 'TypeScript', isFeatured: true, displayOrder: 3 },
+    { name: 'JavaScript', category: 'Frontend', proficiency: 92, icon: 'JavaScript', isFeatured: true, displayOrder: 4 },
+    { name: 'Tailwind CSS', category: 'Frontend', proficiency: 92, icon: 'Tailwind', isFeatured: true, displayOrder: 5 },
+    { name: 'HTML5', category: 'Frontend', proficiency: 95, icon: 'HTML5', isFeatured: false, displayOrder: 6 },
+    { name: 'CSS3', category: 'Frontend', proficiency: 90, icon: 'CSS3', isFeatured: false, displayOrder: 7 },
 
     // Backend
     { name: 'Node.js', category: 'Backend', proficiency: 88, icon: 'NodeJS', isFeatured: true, displayOrder: 7 },
@@ -101,6 +102,7 @@ async function main() {
     { name: 'Time Management', category: 'Soft Skills', proficiency: 90, icon: 'Clock', isFeatured: false, displayOrder: 25 },
     { name: 'Creativity', category: 'Soft Skills', proficiency: 88, icon: 'Sparkles', isFeatured: false, displayOrder: 26 },
     { name: 'Adaptability', category: 'Soft Skills', proficiency: 92, icon: 'Shuffle', isFeatured: false, displayOrder: 27 },
+    { name: 'Communication', category: 'Soft Skills', proficiency: 92, icon: 'MessageSquare', isFeatured: false, displayOrder: 28 },
   ];
 
   await prisma.skill.deleteMany({});
@@ -202,17 +204,52 @@ async function main() {
   });
   console.log(`✅ Seeded sample starter projects (${project1.title}, ${project2.title}).`);
 
-  // 6. Seed Achievements (Highlighting Karate & Academic Pursuits)
+  // 6. Seed Experience (IEEE RAS Webmaster)
+  await prisma.experience.deleteMany({});
+  await prisma.experience.create({
+    data: {
+      organization: 'IEEE Uva Wellassa University Student Branch (IEEE RAS)',
+      position: 'Webmaster — IEEE Robotics and Automation Society',
+      location: 'Uva Wellassa University, Badulla, Sri Lanka',
+      employmentType: 'Volunteer / Leadership',
+      description:
+        'Serving as Webmaster for the IEEE Robotics and Automation Society (IEEE RAS) Student Branch Chapter, contributing to technical initiatives, web presence, and collaborative engineering activities.',
+      responsibilities:
+        'Maintaining web platforms, supporting technical events, and collaborating with student branch committees on digital initiatives.',
+      startDate: new Date('2024-01-01'),
+      isCurrent: true,
+      displayOrder: 1,
+    },
+  });
+  console.log('✅ Experience record seeded: IEEE RAS Webmaster.');
+
+  // 7. Seed Achievements (Leadership, Karate & Academic Pursuits)
   await prisma.achievement.deleteMany({});
   await prisma.achievement.createMany({
     data: [
+      {
+        title: 'Webmaster — IEEE Robotics and Automation Society (IEEE RAS)',
+        category: 'Leadership',
+        dateAchieved: new Date('2024-01-01'),
+        description:
+          'Appointed Webmaster at the IEEE Uva Wellassa University Student Branch, contributing to technical web solutions and collaborative community activities.',
+        displayOrder: 1,
+      },
+      {
+        title: 'School Head Prefect',
+        category: 'Leadership',
+        dateAchieved: new Date('2021-01-01'),
+        description:
+          'Served as School Head Prefect, strengthening leadership, team coordination, responsibility, and communication skills.',
+        displayOrder: 2,
+      },
       {
         title: 'Karate Practitioner & Tournament Competitor',
         category: 'Karate',
         dateAchieved: new Date('2023-08-15'),
         description:
           'Dedicated karate athlete cultivating mental resilience, physical agility, and strategic focus across regional martial arts championships.',
-        displayOrder: 1,
+        displayOrder: 3,
       },
       {
         title: 'Undergraduate Computer Science Enrolment - Uva Wellassa University',
@@ -220,11 +257,11 @@ async function main() {
         dateAchieved: new Date('2023-01-10'),
         description:
           'Admitted to the BSc in Computer Science and Technology programme through competitive national university examination rankings.',
-        displayOrder: 2,
+        displayOrder: 4,
       },
     ],
   });
-  console.log('✅ Seeded Achievements (Karate & Academic records).');
+  console.log('✅ Seeded Achievements (Leadership, Karate & Academic records).');
 
   console.log('✨ Database seeding successfully finished for Nusara Nuwanupul!');
 }
