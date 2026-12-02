@@ -10,7 +10,11 @@ import apiV1Routes from './routes';
 const app: Application = express();
 
 // Security Middlewares
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin: [ENV.CLIENT_URL, 'http://localhost:5173', 'http://localhost:3000'],
