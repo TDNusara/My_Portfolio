@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Github, Linkedin, Mail, MapPin, Sparkles, Terminal } from 'lucide-react';
+import { ArrowDown, FileText, Github, Linkedin, Mail, MapPin, Sparkles, Terminal } from 'lucide-react';
 import { Profile } from '../../types/portfolio';
+import { CvModal } from './CvModal';
 
 interface HeroSectionProps {
   profile?: Profile | null;
@@ -25,6 +26,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
   const [scrolledPastHeroTop, setScrolledPastHeroTop] = useState(false);
   const [heroReplayKey, setHeroReplayKey] = useState(0);
+  const [cvModalOpen, setCvModalOpen] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const wasOutsideHeroRef = useRef(false);
@@ -215,6 +217,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                 <span>Contact Me</span>
               </a>
 
+              {profile?.resumeUrl ? (
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-brand-500/40 hover:border-brand-500 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center gap-2 shadow-sm"
+                >
+                  <FileText className="w-4 h-4 text-brand-500" />
+                  <span>View CV</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setCvModalOpen(true)}
+                  className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-brand-500/40 hover:border-brand-500 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center gap-2 shadow-sm"
+                >
+                  <FileText className="w-4 h-4 text-brand-500" />
+                  <span>View CV</span>
+                </button>
+              )}
+
               <div className="flex items-center gap-2.5 ml-2">
                 <a
                   href={githubUrl}
@@ -250,10 +273,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                 Software Engineering
               </span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 hover:border-brand-500/40 hover:-translate-y-0.5 transition-all">
-                REST APIs & Databases
+                Backend & API Development
               </span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 hover:border-brand-500/40 hover:-translate-y-0.5 transition-all">
-                IEEE RAS Webmaster
+                Database Design
+              </span>
+              <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 hover:border-brand-500/40 hover:-translate-y-0.5 transition-all">
+                Modern Web Technologies
               </span>
             </div>
           </div>
@@ -316,12 +342,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                       <p><span className="text-accent-purple font-semibold">degree</span>: <span className="text-emerald-500">'BSc in Computer Science & Technology'</span>,</p>
                       <p><span className="text-accent-purple font-semibold">gradYear</span>: <span className="text-amber-400">2027</span>,</p>
                       <p><span className="text-accent-purple font-semibold">location</span>: <span className="text-emerald-500">'Matara, Sri Lanka'</span>,</p>
-                      <p><span className="text-accent-purple font-semibold">coreStack</span>: [
+                      {/*<p><span className="text-accent-purple font-semibold">coreStack</span>: [
                         <span className="text-brand-400">'React'</span>,{' '}
                         <span className="text-brand-400">'Next.js'</span>,{' '}
                         <span className="text-brand-400">'Node'</span>,{' '}
                         <span className="text-brand-400">'TS'</span>
-                      ],</p>
+                      ],</p>{*/}
                       <p><span className="text-accent-purple font-semibold">status</span>: <span className="text-emerald-400">'Open for SWE & Full-Stack Roles'</span></p>
                     </div>
 
@@ -341,9 +367,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
         {/* Scroll down mouse-wheel indicator */}
         <div
-          className={`mt-12 flex justify-center transition-all duration-500 ${
-            scrolledPastHeroTop ? 'opacity-0 translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0'
-          }`}
+          className={`mt-12 flex justify-center transition-all duration-500 ${scrolledPastHeroTop ? 'opacity-0 translate-y-2 pointer-events-none' : 'opacity-100 translate-y-0'
+            }`}
         >
           <a
             href="#about"
@@ -356,6 +381,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
           </a>
         </div>
       </div>
+
+      <CvModal isOpen={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </section>
   );
 };
