@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import fs from 'fs';
 import { v2 as cloudinary } from 'cloudinary';
 import { ENV } from '../config/env';
 import { ApiResponse } from '../utils/apiResponse';
@@ -14,15 +15,23 @@ if (ENV.CLOUDINARY.CLOUD_NAME && ENV.CLOUDINARY.API_KEY && ENV.CLOUDINARY.API_SE
 export const uploadImage = async (req: Request, res: Response): Promise<void> => {
   try {
     if (!req.file) {
-      ApiResponse.badRequest(res, 'No image file uploaded');
+      ApiResponse.badRequest(res, 'No file uploaded');
       return;
     }
 
-    // If Cloudinary credentials are fully configured, upload to Cloudinary
+    // If Cloudinary credentials are configured, upload to Cloudinary and remove temp disk file
     if (ENV.CLOUDINARY.CLOUD_NAME && ENV.CLOUDINARY.API_KEY && ENV.CLOUDINARY.API_SECRET) {
+      const isPdf = req.file.mimetype === 'application/pdf';
       const result = await cloudinary.uploader.upload(req.file.path, {
         folder: 'nsr_portfolio',
-        transformation: [{ quality: 'auto', fetch_format: 'auto' }],
+        resource_type: 'auto',
+        use_filename: true,
+        unique_filename: true,
+        ...(isPdf ? {} : { transformation: [{ quality: 'auto', fetch_format: 'auto' }] }),
+      });
+
+      fs.unlink(req.file.path, (err) => {
+        if (err) console.warn('Could not clean up temp upload:', err.message);
       });
 
       ApiResponse.created(
@@ -33,7 +42,7 @@ export const uploadImage = async (req: Request, res: Response): Promise<void> =>
           format: result.format,
           provider: 'cloudinary',
         },
-        'Image uploaded to Cloudinary successfully'
+        'File uploaded to Cloudinary successfully'
       );
       return;
     }
@@ -49,9 +58,9 @@ export const uploadImage = async (req: Request, res: Response): Promise<void> =>
         filename: req.file.filename,
         provider: 'local',
       },
-      'Image uploaded locally'
+      'File uploaded locally'
     );
   } catch (error: any) {
-    ApiResponse.error(res, error.message || 'Image upload failed');
+    ApiResponse.error(res, error.message || 'File upload failed');
   }
 };
