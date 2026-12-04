@@ -24,6 +24,7 @@ export const ProfileManagePage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [uploadingCv, setUploadingCv] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   useEffect(() => {
@@ -69,6 +70,21 @@ export const ProfileManagePage: React.FC = () => {
         setFeedback({ type: 'error', message: 'Failed to upload avatar image.' });
       } finally {
         setUploadingAvatar(false);
+      }
+    }
+  };
+
+  const handleCvUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setUploadingCv(true);
+      try {
+        const result = await AdminAPI.uploadImage(e.target.files[0]);
+        setFormData((prev) => ({ ...prev, resumeUrl: result.url }));
+        setFeedback({ type: 'success', message: 'CV uploaded successfully! Click Save Profile Changes to publish.' });
+      } catch (err: any) {
+        setFeedback({ type: 'error', message: 'Failed to upload CV PDF.' });
+      } finally {
+        setUploadingCv(false);
       }
     }
   };
@@ -232,7 +248,7 @@ export const ProfileManagePage: React.FC = () => {
         {/* Social Media & URLs */}
         <div className="space-y-4 pt-4 border-t border-slate-100 dark:border-slate-800">
           <h3 className="font-mono uppercase font-bold text-slate-800 dark:text-slate-200 border-b border-slate-100 dark:border-slate-800 pb-2">
-            3. Social Links & Avatar
+            3. Social Links, Avatar & CV
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -287,6 +303,39 @@ export const ProfileManagePage: React.FC = () => {
                   type="file"
                   accept="image/*"
                   onChange={handleAvatarUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div>
+              <label className="block font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                CV / Resume URL
+              </label>
+              <input
+                type="text"
+                value={formData.resumeUrl}
+                onChange={(e) => setFormData({ ...formData, resumeUrl: e.target.value })}
+                placeholder="https://... or upload PDF"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
+              />
+            </div>
+
+            <div>
+              <label className="block font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                Or Upload CV (PDF)
+              </label>
+              <label className="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-dashed border-slate-300 dark:border-slate-700 cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700/80 transition-colors">
+                <Upload className="w-4 h-4 text-brand-500" />
+                <span className="font-mono text-xs">
+                  {uploadingCv ? 'Uploading...' : 'Choose PDF file'}
+                </span>
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  onChange={handleCvUpload}
                   className="hidden"
                 />
               </label>
