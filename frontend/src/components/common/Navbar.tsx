@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
+import { usePortfolio } from '../../context/PortfolioContext';
 
-const NAV_LINKS = [
+const BASE_NAV_LINKS = [
   { name: 'About', href: '#about', id: 'about' },
   { name: 'Projects', href: '#projects', id: 'projects' },
   { name: 'Skills', href: '#skills', id: 'skills' },
@@ -14,9 +15,19 @@ const NAV_LINKS = [
 ];
 
 export const Navbar: React.FC = () => {
+  const { certifications } = usePortfolio();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navLinks = useMemo(() => {
+    if (certifications.length === 0) return BASE_NAV_LINKS;
+    return [
+      ...BASE_NAV_LINKS.slice(0, -1),
+      { name: 'Certifications', href: '#certifications', id: 'certifications' },
+      BASE_NAV_LINKS[BASE_NAV_LINKS.length - 1],
+    ];
+  }, [certifications.length]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,7 +37,7 @@ export const Navbar: React.FC = () => {
       // Scroll-spy: detect active section
       const offset = y + 160;
       let current = '';
-      for (const link of NAV_LINKS) {
+      for (const link of navLinks) {
         const el = document.getElementById(link.id);
         if (el && offset >= el.offsetTop) {
           current = link.id;
@@ -38,7 +49,7 @@ export const Navbar: React.FC = () => {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [navLinks]);
 
   return (
     <header
@@ -54,13 +65,13 @@ export const Navbar: React.FC = () => {
 
           {/* Desktop Navigation with active scroll-spy highlight */}
           <nav className="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/60 p-1.5 rounded-full border border-slate-200 dark:border-slate-800 backdrop-blur-sm">
-            {NAV_LINKS.map((link) => {
+            {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  className={`px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-full transition-all duration-200 ${
                     isActive
                       ? 'bg-brand-500 text-white shadow-sm shadow-brand-500/30'
                       : 'text-slate-600 hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-400'
@@ -103,7 +114,7 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white dark:bg-[#0E1422] border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 shadow-xl animate-fade-in">
           <div className="flex flex-col space-y-2">
-            {NAV_LINKS.map((link) => {
+            {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
                 <a
