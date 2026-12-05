@@ -3,6 +3,7 @@ import { Plus, Edit2, Trash2, Calendar, ExternalLink, X, Upload, FileText, Alert
 import { AdminAPI, PortfolioAPI } from '../../services/api';
 import { Certification } from '../../types/portfolio';
 import { ConfirmModal } from '../../components/admin/ConfirmModal';
+import { getCertificateUrlInfo } from '../../utils/certificateUrl';
 
 export const CertificationsManagePage: React.FC = () => {
   const [certifications, setCertifications] = useState<Certification[]>([]);
@@ -11,6 +12,7 @@ export const CertificationsManagePage: React.FC = () => {
   const [editingCert, setEditingCert] = useState<Certification | null>(null);
   const [uploadingFile, setUploadingFile] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [failedThumbs, setFailedThumbs] = useState<Record<string, boolean>>({});
 
   const [formData, setFormData] = useState({
     name: '',
@@ -127,8 +129,6 @@ export const CertificationsManagePage: React.FC = () => {
     }
   };
 
-  const isPdfUrl = (url: string) => url.toLowerCase().endsWith('.pdf');
-
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -158,77 +158,83 @@ export const CertificationsManagePage: React.FC = () => {
             No certifications added yet. Click 'Add Certificate' to add your course certificates.
           </div>
         ) : (
-          certifications.map((cert) => (
-            <div
-              key={cert.id}
-              className="p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 shadow-sm"
-            >
-              <div className="min-w-0 flex-1">
-                {cert.certificateUrl && !isPdfUrl(cert.certificateUrl) && (
-                  <img
-                    src={cert.certificateUrl}
-                    alt={cert.name}
-                    className="w-full h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-800 mb-3"
-                  />
-                )}
+          certifications.map((cert) => {
+            const urlInfo = getCertificateUrlInfo(cert.certificateUrl);
+            const showThumb = Boolean(urlInfo?.thumbnailUrl && !failedThumbs[cert.id]);
 
-                <h3 className="font-bold text-slate-900 dark:text-white text-base">
-                  {cert.name}
-                </h3>
-                <p className="text-xs font-semibold text-brand-600 dark:text-brand-400 mt-0.5">
-                  {cert.issuingOrg}
-                </p>
+            return (
+              <div
+                key={cert.id}
+                className="p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 shadow-sm"
+              >
+                <div className="min-w-0 flex-1">
+                  {showThumb && urlInfo?.thumbnailUrl && (
+                    <img
+                      src={urlInfo.thumbnailUrl}
+                      alt={cert.name}
+                      onError={() => setFailedThumbs((prev) => ({ ...prev, [cert.id]: true }))}
+                      className="w-full h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-800 mb-3"
+                    />
+                  )}
 
-                <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mt-2">
-                  <Calendar className="w-3.5 h-3.5" />
-                  <span>
-                    {new Date(cert.issueDate).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}
-                  </span>
-                  {cert.credentialId && <span>• ID: {cert.credentialId}</span>}
+                  <h3 className="font-bold text-slate-900 dark:text-white text-base">
+                    {cert.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-brand-600 dark:text-brand-400 mt-0.5">
+                    {cert.issuingOrg}
+                  </p>
+
+                  <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mt-2">
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span>
+                      {new Date(cert.issueDate).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}
+                    </span>
+                    {cert.credentialId && <span>• ID: {cert.credentialId}</span>}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 mt-2">
+                    {urlInfo && (
+                      <a
+                        href={urlInfo.openUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-emerald-500 font-mono hover:underline"
+                      >
+                        <FileText className="w-3 h-3" />
+                        <span>View Certificate</span>
+                      </a>
+                    )}
+                    {cert.credentialUrl && (
+                      <a
+                        href={cert.credentialUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs text-brand-500 font-mono hover:underline"
+                      >
+                        <span>Verify Link</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 mt-2">
-                  {cert.certificateUrl && (
-                    <a
-                      href={cert.certificateUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-emerald-500 font-mono hover:underline"
-                    >
-                      <FileText className="w-3 h-3" />
-                      <span>View Certificate</span>
-                    </a>
-                  )}
-                  {cert.credentialUrl && (
-                    <a
-                      href={cert.credentialUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-brand-500 font-mono hover:underline"
-                    >
-                      <span>Verify Link</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    onClick={() => openEditModal(cert)}
+                    className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-500"
+                  >
+                    <Edit2 className="w-4 h-4" />
+                  </button>
+                  <button
+                    onClick={() => setDeleteId(cert.id)}
+                    className="p-2 rounded-lg hover:bg-rose-500/10 text-slate-400 hover:text-rose-500"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
                 </div>
               </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  onClick={() => openEditModal(cert)}
-                  className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-brand-500"
-                >
-                  <Edit2 className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setDeleteId(cert.id)}
-                  className="p-2 rounded-lg hover:bg-rose-500/10 text-slate-400 hover:text-rose-500"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
 
@@ -350,6 +356,10 @@ export const CertificationsManagePage: React.FC = () => {
                   </label>
                 </div>
               </div>
+
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Google Drive links work automatically—just set Google Drive sharing to &ldquo;Anyone with the link (Viewer)&rdquo;, or upload an image/PDF directly.
+              </p>
 
               <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200 dark:border-slate-800">
                 <button
