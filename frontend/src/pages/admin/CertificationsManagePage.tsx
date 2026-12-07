@@ -3,6 +3,7 @@ import { Plus, Edit2, Trash2, Calendar, ExternalLink, X, Upload, FileText, Alert
 import { AdminAPI, PortfolioAPI } from '../../services/api';
 import { Certification } from '../../types/portfolio';
 import { ConfirmModal } from '../../components/admin/ConfirmModal';
+import { PdfThumbnail, getCertificationThumbnailEndpoint } from '../../components/common/PdfThumbnail';
 import { getCertificateUrlInfo } from '../../utils/certificateUrl';
 
 export const CertificationsManagePage: React.FC = () => {
@@ -168,14 +169,41 @@ export const CertificationsManagePage: React.FC = () => {
                 className="p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-4 shadow-sm"
               >
                 <div className="min-w-0 flex-1">
-                  {showThumb && urlInfo?.thumbnailUrl && (
+                  {urlInfo?.kind === 'pdf' ? (
+                    <div className="w-full h-32 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 mb-3">
+                      <PdfThumbnail
+                        certId={cert.id}
+                        certificateUrl={cert.certificateUrl}
+                        alt={cert.name}
+                        className="w-full h-full object-cover object-top"
+                      />
+                    </div>
+                  ) : urlInfo?.kind === 'google-drive' ? (
+                    !failedThumbs[cert.id] ? (
+                      <img
+                        src={getCertificationThumbnailEndpoint(cert.id)}
+                        alt={cert.name}
+                        onError={() => setFailedThumbs((prev) => ({ ...prev, [cert.id]: true }))}
+                        className="w-full h-32 object-cover object-top rounded-xl border border-slate-200 dark:border-slate-800 mb-3"
+                      />
+                    ) : (
+                      <div className="w-full h-32 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 mb-3">
+                        <PdfThumbnail
+                          certId={cert.id}
+                          certificateUrl={cert.certificateUrl}
+                          alt={cert.name}
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                    )
+                  ) : showThumb && urlInfo?.thumbnailUrl ? (
                     <img
                       src={urlInfo.thumbnailUrl}
                       alt={cert.name}
                       onError={() => setFailedThumbs((prev) => ({ ...prev, [cert.id]: true }))}
                       className="w-full h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-800 mb-3"
                     />
-                  )}
+                  ) : null}
 
                   <h3 className="font-bold text-slate-900 dark:text-white text-base">
                     {cert.name}
@@ -323,17 +351,17 @@ export const CertificationsManagePage: React.FC = () => {
                 />
               </div>
 
-              {/* Certificate Image / PDF Upload */}
+              {/* Certificate Link / Image / PDF Upload */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                 <div>
                   <label className="block font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-                    Certificate File URL
+                    Certificate URL (Website / Drive / File)
                   </label>
                   <input
                     type="text"
                     value={formData.certificateUrl}
                     onChange={(e) => setFormData({ ...formData, certificateUrl: e.target.value })}
-                    placeholder="https://... or upload"
+                    placeholder="https://coursera.org/... or Drive link"
                     className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white"
                   />
                 </div>
@@ -358,7 +386,7 @@ export const CertificationsManagePage: React.FC = () => {
               </div>
 
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                Google Drive links work automatically—just set Google Drive sharing to &ldquo;Anyone with the link (Viewer)&rdquo;, or upload an image/PDF directly.
+                Supports online certificate website links (Coursera, Udemy, Credly, etc.), Google Drive links (set to &ldquo;Anyone with the link&rdquo;), or direct image/PDF uploads.
               </p>
 
               <div className="flex items-center justify-end gap-3 pt-6 border-t border-slate-200 dark:border-slate-800">
