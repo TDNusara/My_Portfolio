@@ -200,8 +200,9 @@ export const CertificationsManagePage: React.FC = () => {
                     <img
                       src={urlInfo.thumbnailUrl}
                       alt={cert.name}
+                      referrerPolicy="no-referrer"
                       onError={() => setFailedThumbs((prev) => ({ ...prev, [cert.id]: true }))}
-                      className="w-full h-32 object-cover rounded-xl border border-slate-200 dark:border-slate-800 mb-3"
+                      className="w-full h-32 object-cover object-top rounded-xl border border-slate-200 dark:border-slate-800 mb-3"
                     />
                   ) : null}
 

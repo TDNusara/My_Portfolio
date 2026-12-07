@@ -141,8 +141,9 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                             <img
                               src={urlInfo.thumbnailUrl}
                               alt={cert.name}
+                              referrerPolicy="no-referrer"
                               onError={() => markThumbFailed(cert.id)}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                             />
                           ) : (
                             <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-brand-500/10 via-slate-100 to-emerald-500/10 dark:from-brand-500/15 dark:via-slate-900 dark:to-emerald-500/10 px-4 text-center">
@@ -336,6 +337,7 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                 <img
                   src={previewInfo.openUrl}
                   alt={previewCert.name}
+                  referrerPolicy="no-referrer"
                   className="max-h-[75vh] w-auto rounded-xl object-contain"
                 />
               )}
