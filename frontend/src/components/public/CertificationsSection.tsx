@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Award, Calendar, ExternalLink, Eye, FileText, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Award, Calendar, ExternalLink, Eye, FileText, Globe, X } from 'lucide-react';
 import { SectionHeading } from '../common/SectionHeading';
 import { Reveal } from '../common/Reveal';
+import { PdfThumbnail, getCertificationPdfEndpoint, getCertificationThumbnailEndpoint } from '../common/PdfThumbnail';
 import { Certification } from '../../types/portfolio';
 import { getCertificateUrlInfo } from '../../utils/certificateUrl';
 
@@ -12,14 +13,54 @@ interface CertificationsSectionProps {
 export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ certifications }) => {
   const [previewCert, setPreviewCert] = useState<Certification | null>(null);
   const [failedThumbs, setFailedThumbs] = useState<Record<string, boolean>>({});
+  const [pdfBlobUrl, setPdfBlobUrl] = useState<string | null>(null);
+  const [pdfModalError, setPdfModalError] = useState(false);
+
+  const previewInfo = previewCert ? getCertificateUrlInfo(previewCert.certificateUrl) : null;
+
+  useEffect(() => {
+    const isPdfOrDrive = previewInfo?.kind === 'pdf' || previewInfo?.kind === 'google-drive';
+    if (!previewCert || !isPdfOrDrive) {
+      setPdfBlobUrl(null);
+      setPdfModalError(false);
+      return;
+    }
+
+    let objectUrl: string | null = null;
+    let cancelled = false;
+    const controller = new AbortController();
+
+    setPdfBlobUrl(null);
+    setPdfModalError(false);
+
+    fetch(getCertificationPdfEndpoint(previewCert.id), { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.blob();
+      })
+      .then((blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setPdfBlobUrl(objectUrl);
+      })
+      .catch((err) => {
+        if (!cancelled && err?.name !== 'AbortError') {
+          setPdfModalError(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [previewCert?.id, previewInfo?.kind]);
 
   if (certifications.length === 0) return null;
 
   const markThumbFailed = (id: string) => {
     setFailedThumbs((prev) => ({ ...prev, [id]: true }));
   };
-
-  const previewInfo = previewCert ? getCertificateUrlInfo(previewCert.certificateUrl) : null;
 
   return (
     <section
@@ -37,7 +78,10 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
           {certifications.map((cert, idx) => {
             const urlInfo = getCertificateUrlInfo(cert.certificateUrl);
             const showThumb = Boolean(urlInfo?.thumbnailUrl && !failedThumbs[cert.id]);
-            const canPreviewModal = Boolean(urlInfo && (urlInfo.previewEmbedUrl || urlInfo.kind === 'image'));
+            const canPreviewModal = Boolean(
+              urlInfo &&
+                (urlInfo.previewEmbedUrl || (urlInfo.kind === 'image' && !failedThumbs[cert.id]))
+            );
 
             return (
               <Reveal key={cert.id} delay={Math.min(idx * 80, 320)} className="flex">
@@ -50,7 +94,50 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                           onClick={() => setPreviewCert(cert)}
                           className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-slate-900 cursor-pointer group border-b border-slate-100 dark:border-slate-800"
                         >
-                          {showThumb && urlInfo.thumbnailUrl ? (
+                          {urlInfo.kind === 'pdf' ? (
+                            <PdfThumbnail
+                              certId={cert.id}
+                              certificateUrl={cert.certificateUrl}
+                              alt={cert.name}
+                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                              fallback={
+                                <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-brand-500/10 via-slate-100 to-emerald-500/10 dark:from-brand-500/15 dark:via-slate-900 dark:to-emerald-500/10 px-4 text-center">
+                                  <div className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 text-brand-500 shadow-sm">
+                                    <FileText className="w-6 h-6" />
+                                  </div>
+                                  <span className="text-xs font-mono font-medium text-slate-600 dark:text-slate-300">
+                                    PDF Certificate
+                                  </span>
+                                </div>
+                              }
+                            />
+                          ) : urlInfo.kind === 'google-drive' ? (
+                            !failedThumbs[cert.id] ? (
+                              <img
+                                src={getCertificationThumbnailEndpoint(cert.id)}
+                                alt={cert.name}
+                                onError={() => markThumbFailed(cert.id)}
+                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                              />
+                            ) : (
+                              <PdfThumbnail
+                                certId={cert.id}
+                                certificateUrl={cert.certificateUrl}
+                                alt={cert.name}
+                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                fallback={
+                                  <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-brand-500/10 via-slate-100 to-emerald-500/10 dark:from-brand-500/15 dark:via-slate-900 dark:to-emerald-500/10 px-4 text-center">
+                                    <div className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 text-brand-500 shadow-sm">
+                                      <FileText className="w-6 h-6" />
+                                    </div>
+                                    <span className="text-xs font-mono font-medium text-slate-600 dark:text-slate-300">
+                                      Google Drive Certificate
+                                    </span>
+                                  </div>
+                                }
+                              />
+                            )
+                          ) : showThumb && urlInfo.thumbnailUrl ? (
                             <img
                               src={urlInfo.thumbnailUrl}
                               alt={cert.name}
@@ -63,7 +150,7 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                                 <FileText className="w-6 h-6" />
                               </div>
                               <span className="text-xs font-mono font-medium text-slate-600 dark:text-slate-300">
-                                {urlInfo.isGoogleDrive ? 'Google Drive Certificate' : 'PDF Certificate'}
+                                Certificate Preview
                               </span>
                             </div>
                           )}
@@ -79,14 +166,20 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                           href={urlInfo.openUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-brand-500/10 via-slate-100 to-emerald-500/10 dark:from-brand-500/15 dark:via-slate-900 dark:to-emerald-500/10 flex flex-col items-center justify-center gap-2 border-b border-slate-100 dark:border-slate-800 group"
+                          className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-brand-500/10 via-slate-100 to-emerald-500/10 dark:from-brand-500/15 dark:via-slate-900 dark:to-emerald-500/10 flex flex-col items-center justify-center gap-2 border-b border-slate-100 dark:border-slate-800 px-4 text-center group"
                         >
-                          <div className="p-3 rounded-2xl bg-white/80 dark:bg-slate-800/80 text-brand-500 shadow-sm group-hover:scale-105 transition-transform">
-                            <ExternalLink className="w-6 h-6" />
+                          <div className="p-3 rounded-2xl bg-white/85 dark:bg-slate-800/85 text-brand-500 shadow-sm group-hover:scale-105 transition-transform">
+                            <Globe className="w-6 h-6" />
                           </div>
-                          <span className="text-xs font-mono font-medium text-slate-600 dark:text-slate-300">
-                            Open Certificate Link
+                          <span className="text-xs font-mono font-semibold text-slate-700 dark:text-slate-200">
+                            Online Certificate
                           </span>
+                          {urlInfo.hostname && (
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-brand-600 dark:text-brand-400">
+                              <span>{urlInfo.hostname}</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </span>
+                          )}
                         </a>
                       )
                     )}
@@ -140,8 +233,9 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                             rel="noreferrer"
                             className="inline-flex items-center gap-1 text-emerald-500 hover:text-emerald-600 font-semibold"
                           >
-                            <FileText className="w-3.5 h-3.5" />
-                            <span>Certificate</span>
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>View</span>
+                            <ExternalLink className="w-3 h-3" />
                           </a>
                         ))}
 
@@ -203,7 +297,35 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
               </div>
             </div>
             <div className="p-4 bg-slate-100 dark:bg-[#070A12] flex flex-col items-center justify-center">
-              {previewInfo.previewEmbedUrl ? (
+              {previewInfo.kind === 'pdf' || (previewInfo.kind === 'google-drive' && !pdfModalError) ? (
+                pdfBlobUrl ? (
+                  <iframe
+                    src={pdfBlobUrl}
+                    title={previewCert.name}
+                    className="w-full h-[72vh] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"
+                  />
+                ) : pdfModalError ? (
+                  <div className="w-full h-64 flex flex-col items-center justify-center gap-3 text-center">
+                    <FileText className="w-8 h-8 text-slate-400" />
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Unable to embed this PDF directly. Click below to open it in a new tab.
+                    </p>
+                    <a
+                      href={previewInfo.openUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white"
+                    >
+                      <span>Open Certificate PDF</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                ) : (
+                  <div className="w-full h-[72vh] flex items-center justify-center text-xs font-mono text-slate-500">
+                    Loading certificate preview...
+                  </div>
+                )
+              ) : previewInfo.previewEmbedUrl ? (
                 <iframe
                   src={previewInfo.previewEmbedUrl}
                   title={previewCert.name}
