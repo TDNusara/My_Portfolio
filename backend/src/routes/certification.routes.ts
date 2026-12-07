@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import {
   getCertifications,
+  getCertificationPdf,
+  getCertificationThumbnail,
   createCertification,
   updateCertification,
   deleteCertification,
@@ -13,6 +15,8 @@ const router = Router();
 
 // Public routes
 router.get('/', getCertifications);
+router.get('/:id/pdf', getCertificationPdf);
+router.get('/:id/thumbnail', getCertificationThumbnail);
 
 // Protected admin routes
 router.post('/', authenticate, requireAdmin, validateRequest(createCertificationSchema), createCertification);
