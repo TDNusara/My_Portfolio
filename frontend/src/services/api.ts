@@ -1,10 +1,18 @@
 import axios from 'axios';
 
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1';
+function resolveApiBaseUrl(): string {
+  const raw = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+  if (!raw) return 'http://localhost:5000/api/v1';
+  if (/\/api\/v\d+$/i.test(raw)) return raw;
+  if (/\/api$/i.test(raw)) return `${raw}/v1`;
+  return `${raw}/api/v1`;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 45000,
   headers: {
     'Content-Type': 'application/json',
   },
