@@ -9,21 +9,34 @@ import apiV1Routes from './routes';
 
 const app: Application = express();
 
+// Trust reverse proxy headers (required on Render / cloud hosts for express-rate-limit)
+app.set('trust proxy', 1);
+
 // Security Middlewares
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
   })
 );
-const allowedOrigins = [
-  ...ENV.CLIENT_URL.split(',').map((url) => url.trim()).filter(Boolean),
-  'http://localhost:5173',
-  'http://localhost:3000',
-];
+const normalizeOrigin = (url: string) => url.trim().replace(/\/+$/, '');
+const allowedOrigins = Array.from(
+  new Set([
+    ...ENV.CLIENT_URL.split(',').map(normalizeOrigin).filter(Boolean),
+    'http://localhost:5173',
+    'http://localhost:3000',
+  ])
+);
 
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const cleanOrigin = normalizeOrigin(origin);
+      if (allowedOrigins.includes(cleanOrigin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS policy blocked origin: ${origin}`));
+    },
     credentials: true,
   })
 );
