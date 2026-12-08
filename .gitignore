@@ -56,3 +56,4 @@ coverage/
 .stylelintcache
 .turbo/
 .cache/
+.neon
