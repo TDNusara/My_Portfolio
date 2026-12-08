@@ -51,7 +51,8 @@ You can either deploy using the root [render.yaml](../render.yaml) Blueprint (**
    | :--- | :--- |
    | `NODE_ENV` | `production` |
    | `PORT` | `5000` |
-   | `DATABASE_URL` | *Your Neon PostgreSQL Connection String* |
+   | `DATABASE_URL` | *Your Neon PostgreSQL Pooled Connection String (`-pooler`)* |
+   | `DATABASE_URL_UNPOOLED` | *Your Neon PostgreSQL Direct Connection String (without `-pooler`)* |
    | `JWT_SECRET` | *Strong random string (min 32 chars)* |
    | `JWT_EXPIRES_IN` | `7d` |
    | `CLIENT_URL` | *Your Vercel frontend URL once deployed (e.g. `https://your-site.vercel.app`)* |
