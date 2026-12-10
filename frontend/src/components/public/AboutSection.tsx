@@ -57,8 +57,43 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
             </div>
           </Reveal>
 
-          {/* Quick Info Grid */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Portrait + Quick Info Grid */}
+          <div className="lg:col-span-5 space-y-5">
+            <Reveal direction="left" delay={60}>
+              <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-500/15 via-white to-accent-purple/15 dark:from-brand-500/20 dark:via-[#0E1526] dark:to-accent-purple/20 border border-slate-200 dark:border-slate-800 shadow-lg hover:border-brand-500/50 transition-all duration-300 group">
+                {/* Ambient glow behind cutout */}
+                <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-brand-500/20 blur-3xl" />
+                <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-accent-purple/20 blur-3xl" />
+
+                <div className="relative pt-3 px-6 flex justify-center items-end h-72 sm:h-80">
+                  <img
+                    src="/My%20pic.png"
+                    alt={profile?.fullName || 'Nusara Nuwanupul'}
+                    className="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_12px_28px_rgba(15,23,42,0.18)] dark:drop-shadow-[0_12px_28px_rgba(0,0,0,0.55)] group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                </div>
+
+                {/* Subtle identity footer bar */}
+                <div className="relative px-5 py-3.5 bg-white/80 dark:bg-[#0B1020]/85 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                      {profile?.fullName || 'Nusara Nuwanupul'}
+                    </p>
+                    <p className="text-[11px] font-mono text-brand-600 dark:text-brand-400 truncate">
+                      Full-Stack Developer • CS Undergraduate
+                    </p>
+                  </div>
+                  {profile?.openForWork !== false && (
+                    <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                      Open to work
+                    </span>
+                  )}
+                </div>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Reveal direction="left" delay={100}>
               <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
                 <GraduationCap className="w-6 h-6 text-brand-500 mb-3 group-hover:scale-110 transition-transform" />
@@ -96,6 +131,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                 </p>
               </div>
             </Reveal>
+            </div>
           </div>
         </div>
       </div>
