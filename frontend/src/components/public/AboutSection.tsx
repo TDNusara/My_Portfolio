@@ -74,13 +74,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                 </div>
 
                 {/* Subtle identity footer bar */}
-                <div className="relative px-5 py-3.5 bg-white/80 dark:bg-[#0B1020]/85 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 flex items-center justify-between gap-3">
+                <div className="relative px-5 py-3.5 bg-white/80 dark:bg-[#0B1020]/85 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2.5">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                    <p className="text-sm font-bold text-slate-900 dark:text-white">
                       {profile?.fullName || 'Nusara Nuwanupul'}
                     </p>
-                    <p className="text-[11px] font-mono text-brand-600 dark:text-brand-400 truncate">
-                      Full-Stack Developer • CS Undergraduate
+                    <p className="text-[11px] font-mono text-brand-600 dark:text-brand-400 leading-snug mt-0.5">
+                      CS Undergraduate
                     </p>
                   </div>
                   {profile?.openForWork !== false && (
