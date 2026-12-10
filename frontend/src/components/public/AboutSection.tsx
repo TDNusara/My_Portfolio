@@ -27,45 +27,53 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
           subtitle="Focused on software engineering, full-stack web development, clean system architecture, and building practical software solutions."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
           {/* Main narrative */}
-          <Reveal direction="right" delay={80} className="lg:col-span-7 space-y-6 text-slate-600 dark:text-slate-300 leading-relaxed text-base">
-            {bioParagraphs.map((paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            ))}
-
-            {/* Leadership & Community Highlight */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-              <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
-                <Shield className="w-5 h-5 text-brand-500" />
-                Leadership & Community Involvement
-              </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                Serving as a <strong className="text-slate-800 dark:text-slate-200 font-semibold">School Head Prefect</strong> strengthened my leadership, teamwork, and communication skills, while my role as <strong className="text-slate-800 dark:text-slate-200 font-semibold">Webmaster of the IEEE Robotics and Automation Society (IEEE RAS)</strong> at the IEEE Uva Wellassa University Student Branch has given me opportunities to contribute to technical and collaborative initiatives.
-              </p>
+          <Reveal
+            direction="right"
+            delay={80}
+            className="lg:col-span-7 h-full flex flex-col justify-between gap-6 text-slate-600 dark:text-slate-300 leading-relaxed text-base"
+          >
+            <div className="space-y-5">
+              {bioParagraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
             </div>
 
-            {/* Dual Identity Highlight */}
-            <div className="p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-              <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
-                <Award className="w-5 h-5 text-amber-500" />
-                The Karate Mindset in Software Engineering
-              </h4>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
-                Beyond technology, I am an active <strong className="text-slate-800 dark:text-slate-200 font-semibold">Karate player</strong> and avid <strong className="text-slate-800 dark:text-slate-200 font-semibold">traveler</strong>. The rigorous discipline, focus under pressure, and adaptability learned through martial arts and travel directly shape my approach to writing clean, resilient code.
-              </p>
+            <div className="space-y-4">
+              {/* Leadership & Community Highlight */}
+              <div className="p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+                <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
+                  <Shield className="w-5 h-5 text-brand-500" />
+                  Leadership & Community Involvement
+                </h4>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Serving as a <strong className="text-slate-800 dark:text-slate-200 font-semibold">School Head Prefect</strong> strengthened my leadership, teamwork, and communication skills, while my role as <strong className="text-slate-800 dark:text-slate-200 font-semibold">Webmaster of the IEEE Robotics and Automation Society (IEEE RAS)</strong> at the IEEE Uva Wellassa University Student Branch has given me opportunities to contribute to technical and collaborative initiatives.
+                </p>
+              </div>
+
+              {/* Dual Identity Highlight */}
+              <div className="p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+                <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
+                  <Award className="w-5 h-5 text-amber-500" />
+                  The Karate Mindset in Software Engineering
+                </h4>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                  Beyond technology, I am an active <strong className="text-slate-800 dark:text-slate-200 font-semibold">Karate player</strong> and avid <strong className="text-slate-800 dark:text-slate-200 font-semibold">traveler</strong>. The rigorous discipline, focus under pressure, and adaptability learned through martial arts and travel directly shape my approach to writing clean, resilient code.
+                </p>
+              </div>
             </div>
           </Reveal>
 
           {/* Portrait + Quick Info Grid */}
-          <div className="lg:col-span-5 space-y-5">
-            <Reveal direction="left" delay={60}>
-              <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-500/15 via-white to-accent-purple/15 dark:from-brand-500/20 dark:via-[#0E1526] dark:to-accent-purple/20 border border-slate-200 dark:border-slate-800 shadow-lg hover:border-brand-500/50 transition-all duration-300 group">
+          <div className="lg:col-span-5 h-full flex flex-col justify-between gap-5">
+            <Reveal direction="left" delay={60} className="flex-1 flex">
+              <div className="w-full flex flex-col justify-between relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-500/15 via-white to-accent-purple/15 dark:from-brand-500/20 dark:via-[#0E1526] dark:to-accent-purple/20 border border-slate-200 dark:border-slate-800 shadow-lg hover:border-brand-500/50 transition-all duration-300 group">
                 {/* Ambient glow behind cutout */}
                 <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-brand-500/20 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-accent-purple/20 blur-3xl" />
 
-                <div className="relative pt-3 px-6 flex justify-center items-end h-72 sm:h-80">
+                <div className="relative flex-1 pt-3 px-6 flex justify-center items-end min-h-[260px] max-h-[340px]">
                   <img
                     src="/My%20pic.png"
                     alt={profile?.fullName || 'Nusara Nuwanupul'}
@@ -94,7 +102,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
             </Reveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Reveal direction="left" delay={100}>
+            <Reveal direction="left" delay={100} className="h-full">
               <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
                 <GraduationCap className="w-6 h-6 text-brand-500 mb-3 group-hover:scale-110 transition-transform" />
                 <h5 className="font-bold text-sm text-slate-900 dark:text-white">Education</h5>
@@ -103,7 +111,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
               </div>
             </Reveal>
 
-            <Reveal direction="left" delay={180}>
+            <Reveal direction="left" delay={180} className="h-full">
               <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-accent-purple/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
                 <MapPin className="w-6 h-6 text-accent-purple mb-3 group-hover:scale-110 transition-transform" />
                 <h5 className="font-bold text-sm text-slate-900 dark:text-white">Location</h5>
@@ -112,7 +120,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
               </div>
             </Reveal>
 
-            <Reveal direction="left" delay={260}>
+            <Reveal direction="left" delay={260} className="h-full">
               <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
                 <Target className="w-6 h-6 text-emerald-500 mb-3 group-hover:scale-110 transition-transform" />
                 <h5 className="font-bold text-sm text-slate-900 dark:text-white">Target Roles</h5>
@@ -122,7 +130,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
               </div>
             </Reveal>
 
-            <Reveal direction="left" delay={340}>
+            <Reveal direction="left" delay={340} className="h-full">
               <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
                 <Compass className="w-6 h-6 text-amber-500 mb-3 group-hover:scale-110 transition-transform" />
                 <h5 className="font-bold text-sm text-slate-900 dark:text-white">Leadership & Interests</h5>
