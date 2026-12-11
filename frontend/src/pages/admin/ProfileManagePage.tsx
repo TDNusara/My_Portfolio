@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { User, Mail, MapPin, Globe, Github, Linkedin, Save, CheckCircle2, AlertCircle, Upload } from 'lucide-react';
-import { AdminAPI, PortfolioAPI } from '../../services/api';
+import { User, Mail, MapPin, Globe, Github, Linkedin, Save, CheckCircle2, AlertCircle, Upload, KeyRound } from 'lucide-react';
+import { AdminAPI, AuthAPI, PortfolioAPI } from '../../services/api';
 import { Profile } from '../../types/portfolio';
 
 export const ProfileManagePage: React.FC = () => {
@@ -26,6 +26,14 @@ export const ProfileManagePage: React.FC = () => {
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [uploadingCv, setUploadingCv] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+
+  const [passwordData, setPasswordData] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+  });
+  const [updatingPassword, setUpdatingPassword] = useState(false);
+  const [passwordFeedback, setPasswordFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -365,6 +373,122 @@ export const ProfileManagePage: React.FC = () => {
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Updating...' : 'Save Profile Changes'}</span>
+          </button>
+        </div>
+      </form>
+
+      {/* Admin Security / Password Update */}
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          setPasswordFeedback(null);
+
+          if (passwordData.newPassword.length < 8) {
+            setPasswordFeedback({ type: 'error', message: 'New password must be at least 8 characters long.' });
+            return;
+          }
+          if (passwordData.newPassword !== passwordData.confirmPassword) {
+            setPasswordFeedback({ type: 'error', message: 'New password and confirmation do not match.' });
+            return;
+          }
+
+          setUpdatingPassword(true);
+          try {
+            await AuthAPI.updatePassword({
+              currentPassword: passwordData.currentPassword,
+              newPassword: passwordData.newPassword,
+            });
+            setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
+            setPasswordFeedback({ type: 'success', message: 'Admin password updated successfully!' });
+          } catch (err: any) {
+            setPasswordFeedback({
+              type: 'error',
+              message: err.response?.data?.message || 'Failed to update password.',
+            });
+          } finally {
+            setUpdatingPassword(false);
+          }
+        }}
+        className="bg-white dark:bg-[#0E1526] rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-5 text-xs"
+      >
+        <div className="flex items-center gap-2.5 border-b border-slate-100 dark:border-slate-800 pb-3">
+          <KeyRound className="w-4 h-4 text-brand-500" />
+          <div>
+            <h3 className="font-mono uppercase font-bold text-slate-800 dark:text-slate-200">
+              Admin Account Security — Change Password
+            </h3>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              Replace any default password with a strong personal password
+            </p>
+          </div>
+        </div>
+
+        {passwordFeedback && (
+          <div
+            className={`p-3.5 rounded-2xl border flex items-center gap-2.5 ${
+              passwordFeedback.type === 'success'
+                ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+                : 'bg-rose-500/10 border-rose-500/20 text-rose-600 dark:text-rose-400'
+            }`}
+          >
+            {passwordFeedback.type === 'success' ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            ) : (
+              <AlertCircle className="w-4 h-4 shrink-0" />
+            )}
+            <span>{passwordFeedback.message}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label className="block font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              Current Password *
+            </label>
+            <input
+              type="password"
+              required
+              value={passwordData.currentPassword}
+              onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
+            />
+          </div>
+          <div>
+            <label className="block font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              New Password (8+ chars) *
+            </label>
+            <input
+              type="password"
+              required
+              minLength={8}
+              value={passwordData.newPassword}
+              onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
+            />
+          </div>
+          <div>
+            <label className="block font-mono font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+              Confirm New Password *
+            </label>
+            <input
+              type="password"
+              required
+              minLength={8}
+              value={passwordData.confirmPassword}
+              onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white focus:outline-none focus:border-brand-500"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end pt-2">
+          <button
+            type="submit"
+            disabled={updatingPassword}
+            className="px-6 py-2.5 rounded-xl font-semibold bg-slate-900 dark:bg-brand-500 hover:bg-slate-800 dark:hover:bg-brand-600 disabled:opacity-50 text-white transition-all flex items-center gap-2"
+          >
+            <KeyRound className="w-4 h-4" />
+            <span>{updatingPassword ? 'Updating Password...' : 'Update Admin Password'}</span>
           </button>
         </div>
       </form>
