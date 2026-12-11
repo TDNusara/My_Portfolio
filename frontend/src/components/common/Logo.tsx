@@ -22,7 +22,7 @@ export const Logo: React.FC<LogoProps> = ({ className = '', showText = true }) =
             Nusara Nuwanupul
           </span>
           <span className="text-[10px] font-mono tracking-wider text-slate-500 dark:text-slate-400">
-            FULL-STACK DEV
+            SOFTWARE & FULL-STACK
           </span>
         </div>
       )}
