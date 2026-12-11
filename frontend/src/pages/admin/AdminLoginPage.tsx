@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Lock, User, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
+import { Shield, Lock, User, ArrowRight, AlertCircle } from 'lucide-react';
 import { AuthAPI } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import { Logo } from '../../components/common/Logo';
@@ -130,10 +130,10 @@ export const AdminLoginPage: React.FC = () => {
             </button>
           </form>
 
-          {/* Quick seed note */}
+          {/* Security notice */}
           <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800/80 text-center">
             <p className="text-[11px] font-mono text-slate-400">
-              Default Seed: <span className="text-brand-500">admin</span> / <span className="text-brand-500">AdminPassword123!</span>
+              Authorized administrator access only
             </p>
           </div>
         </div>
