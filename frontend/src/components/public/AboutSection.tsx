@@ -13,10 +13,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
   const bioParagraphs = profile?.fullBio
     ? profile.fullBio.split(/\n\s*\n/).filter(Boolean)
     : [
-        'I’m a Computer Science and Technology undergraduate at Uva Wellassa University (Expected Graduation: 2027), based in Matara, Sri Lanka, with a strong interest in software engineering and full-stack web development. I enjoy building practical, user-focused applications and turning ideas into functional software.',
-        'Through university and personal projects, I have gained hands-on experience across the full development stack — working with React, Next.js, TypeScript, JavaScript, Tailwind CSS, Node.js, PHP, Java, Python, MongoDB, PostgreSQL, and MySQL, alongside REST APIs, Git/GitHub, Docker, AWS, and Firebase.',
-        'I’m passionate about continuous learning, software development, and building technology that solves real-world problems. I’m always interested in connecting with developers, engineers, and technology communities to learn, collaborate, and grow.',
-      ];
+      'I’m a Computer Science and Technology undergraduate at Uva Wellassa University (Expected Graduation: 2027), based in Matara, Sri Lanka, with a strong interest in software engineering and full-stack web development. I enjoy building practical, user-focused applications and turning ideas into functional software.',
+      'Through university and personal projects, I have gained hands-on experience across the full development stack — working with React, Next.js, TypeScript, JavaScript, Tailwind CSS, Node.js, PHP, Java, Python, MongoDB, PostgreSQL, and MySQL, alongside REST APIs, Git/GitHub, Docker, AWS, and Firebase.',
+      'I’m passionate about continuous learning, software development, and building technology that solves real-world problems. I’m always interested in connecting with developers, engineers, and technology communities to learn, collaborate, and grow.',
+    ];
 
   return (
     <section id="about" className="py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60">
@@ -102,43 +102,43 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
             </Reveal>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Reveal direction="left" delay={100} className="h-full">
-              <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-                <GraduationCap className="w-6 h-6 text-brand-500 mb-3 group-hover:scale-110 transition-transform" />
-                <h5 className="font-bold text-sm text-slate-900 dark:text-white">Education</h5>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Uva Wellassa University</p>
-                <p className="text-xs font-mono text-brand-600 dark:text-brand-400 mt-1">BSc Computer Science (2027)</p>
-              </div>
-            </Reveal>
+              <Reveal direction="left" delay={100} className="h-full">
+                <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
+                  <GraduationCap className="w-6 h-6 text-brand-500 mb-3 group-hover:scale-110 transition-transform" />
+                  <h5 className="font-bold text-sm text-slate-900 dark:text-white">Education</h5>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Uva Wellassa University</p>
+                  <p className="text-xs font-mono text-brand-600 dark:text-brand-400 mt-1">BSc Computer Science (2027)</p>
+                </div>
+              </Reveal>
 
-            <Reveal direction="left" delay={180} className="h-full">
-              <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-accent-purple/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-                <MapPin className="w-6 h-6 text-accent-purple mb-3 group-hover:scale-110 transition-transform" />
-                <h5 className="font-bold text-sm text-slate-900 dark:text-white">Location</h5>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{profile?.location || 'Matara, Sri Lanka'}</p>
-                <p className="text-xs font-mono text-slate-400 mt-1">Open to remote & onsite</p>
-              </div>
-            </Reveal>
+              <Reveal direction="left" delay={180} className="h-full">
+                <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-accent-purple/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
+                  <MapPin className="w-6 h-6 text-accent-purple mb-3 group-hover:scale-110 transition-transform" />
+                  <h5 className="font-bold text-sm text-slate-900 dark:text-white">Location</h5>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{profile?.location || 'Matara, Sri Lanka'}</p>
+                  <p className="text-xs font-mono text-slate-400 mt-1">Open to remote & onsite</p>
+                </div>
+              </Reveal>
 
-            <Reveal direction="left" delay={260} className="h-full">
-              <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-                <Target className="w-6 h-6 text-emerald-500 mb-3 group-hover:scale-110 transition-transform" />
-                <h5 className="font-bold text-sm text-slate-900 dark:text-white">Target Roles</h5>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  Full-Stack Developer & Software Engineer (Intern / Junior)
-                </p>
-              </div>
-            </Reveal>
+              <Reveal direction="left" delay={260} className="h-full">
+                <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
+                  <Target className="w-6 h-6 text-emerald-500 mb-3 group-hover:scale-110 transition-transform" />
+                  <h5 className="font-bold text-sm text-slate-900 dark:text-white">Target Roles</h5>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Full-Stack Developer & Software Engineer (Intern / Junior)
+                  </p>
+                </div>
+              </Reveal>
 
-            <Reveal direction="left" delay={340} className="h-full">
-              <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
-                <Compass className="w-6 h-6 text-amber-500 mb-3 group-hover:scale-110 transition-transform" />
-                <h5 className="font-bold text-sm text-slate-900 dark:text-white">Leadership & Interests</h5>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                  IEEE RAS Webmaster • Head Prefect • Karate 🥋 • Travel ✈️
-                </p>
-              </div>
-            </Reveal>
+              <Reveal direction="left" delay={340} className="h-full">
+                <div className="h-full p-5 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 hover:-translate-y-1.5 hover:shadow-lg transition-all duration-300 group">
+                  <Compass className="w-6 h-6 text-amber-500 mb-3 group-hover:scale-110 transition-transform" />
+                  <h5 className="font-bold text-sm text-slate-900 dark:text-white">Leadership & Interests</h5>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    IEEE RAS Webmaster • Head Prefect • Karate 🥋 • Travel ✈️
+                  </p>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
