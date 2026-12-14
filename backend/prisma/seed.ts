@@ -33,11 +33,11 @@ async function main() {
   const profileData = {
     fullName: 'Nusara Nuwanupul',
     brandName: 'NSR',
-    headline: 'Full-Stack Developer & Software Engineer | CS Undergraduate',
+    headline: 'Software Engineer | CS Undergraduate',
     shortBio:
-      'Computer Science and Technology undergraduate at Uva Wellassa University seeking Full-Stack Developer and Software Engineering roles. Experienced in building practical, user-focused web applications, REST APIs, and database-driven systems using React, Next.js, TypeScript, Node.js, Java, and Python.',
+      'Computer Science and Technology undergraduate at Uva Wellassa University seeking Software Engineering roles. Experienced in designing and building practical software applications, REST APIs, and database-driven systems using React, Next.js, TypeScript, Node.js, Java, and Python.',
     fullBio:
-      'I’m a Computer Science and Technology undergraduate at Uva Wellassa University (Expected Graduation: 2027), based in Matara, Sri Lanka, focused on launching my career in Software Engineering and Full-Stack Web Development.\n\nThrough university and personal software projects, I have gained hands-on experience across the full development lifecycle — designing responsive frontend interfaces with React, Next.js, TypeScript, JavaScript, and Tailwind CSS, developing backend services and REST APIs with Node.js, PHP, Java, and Python, and modeling relational and NoSQL databases with PostgreSQL, MongoDB, and MySQL alongside Git/GitHub, Docker, AWS, and Firebase.\n\nI am actively looking for Full-Stack Developer and Software Engineering opportunities (internships or associate/junior roles) where I can solve real-world engineering problems, write maintainable code, and grow alongside experienced engineering teams.',
+      'I’m a Computer Science and Technology undergraduate at Uva Wellassa University (Expected Graduation: 2027), based in Matara, Sri Lanka, focused on launching my career as a Software Engineer.\n\nThrough university and personal software projects, I have gained hands-on experience across the full software development lifecycle — designing responsive user interfaces with React, Next.js, TypeScript, JavaScript, and Tailwind CSS, developing backend services and REST APIs with Node.js, PHP, Java, and Python, and modeling relational and NoSQL databases with PostgreSQL, MongoDB, and MySQL alongside Git/GitHub, Docker, AWS, and Firebase.\n\nI am actively looking for Software Engineering opportunities (internships or associate/junior roles) where I can solve real-world engineering problems, write clean maintainable code, and grow alongside experienced engineering teams.',
     location: 'Matara, Sri Lanka',
     email: 'nusarabiz@gmail.com',
     phone: '+94771497641',
