@@ -18,7 +18,7 @@ const CONSTELLATION_NODES = [
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
   const fullName = profile?.fullName || 'Nusara Nuwanupul';
-  const headline = profile?.headline || 'Full-Stack Developer & Software Engineer | CS Undergraduate';
+  const headline = profile?.headline || 'Software Engineer | CS Undergraduate';
   const location = profile?.location || 'Matara, Sri Lanka';
   const githubUrl = profile?.githubUrl || 'https://github.com/TDNusara';
   const rawLinkedin = profile?.linkedinUrl || 'https://www.linkedin.com/in/nusara-nuwanupul';
@@ -159,7 +159,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
               style={{ animationDelay: '60ms' }}
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Seeking Full-Stack & SWE Roles</span>
+              <span>Seeking Software Engineering Roles</span>
               <span className="text-slate-400 dark:text-slate-600">|</span>
               <span className="flex items-center gap-1 text-slate-600 dark:text-slate-400">
                 <MapPin className="w-3 h-3 text-brand-500" />
@@ -267,10 +267,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
             >
               <span className="text-slate-400">Focus:</span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 hover:border-brand-500/40 hover:-translate-y-0.5 transition-all">
-                Full-Stack Development
+                Software Engineering
               </span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 hover:border-brand-500/40 hover:-translate-y-0.5 transition-all">
-                Software Engineering
+                Full-Stack Development
               </span>
               <span className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 hover:border-brand-500/40 hover:-translate-y-0.5 transition-all">
                 Backend & API Development
@@ -337,7 +337,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
                     <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200/80 dark:border-slate-800/80 space-y-2 text-slate-700 dark:text-slate-300">
                       <p><span className="text-accent-purple font-semibold">name</span>: <span className="text-emerald-500">'Nusara Nuwanupul'</span>,</p>
-                      <p><span className="text-accent-purple font-semibold">targetRole</span>: <span className="text-brand-400">'Full-Stack / Software Engineer'</span>,</p>
+                      <p><span className="text-accent-purple font-semibold">targetRole</span>: <span className="text-brand-400">'Software Engineer (Intern / Junior)'</span>,</p>
                       <p><span className="text-accent-purple font-semibold">university</span>: <span className="text-emerald-500">'Uva Wellassa University'</span>,</p>
                       <p><span className="text-accent-purple font-semibold">degree</span>: <span className="text-emerald-500">'BSc in Computer Science & Technology'</span>,</p>
                       <p><span className="text-accent-purple font-semibold">gradYear</span>: <span className="text-amber-400">2027</span>,</p>
@@ -348,7 +348,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                         <span className="text-brand-400">'Node'</span>,{' '}
                         <span className="text-brand-400">'TS'</span>
                       ],</p>{*/}
-                      <p><span className="text-accent-purple font-semibold">status</span>: <span className="text-emerald-400">'Open for SWE & Full-Stack Roles'</span></p>
+                      <p><span className="text-accent-purple font-semibold">status</span>: <span className="text-emerald-400">'Open for Software Engineering Roles'</span></p>
                     </div>
 
                     <div className="flex items-center justify-between pt-2 text-xs text-slate-500 dark:text-slate-400">
