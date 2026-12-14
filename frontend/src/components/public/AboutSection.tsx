@@ -24,7 +24,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
         <SectionHeading
           badge="GET TO KNOW ME"
           title={`About ${firstName}`}
-          subtitle="Focused on software engineering, full-stack web development, clean system architecture, and building practical software solutions."
+          subtitle="Focused on software engineering, clean system architecture, full-stack development, and building practical software solutions."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -125,7 +125,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                   <Target className="w-6 h-6 text-emerald-500 mb-3 group-hover:scale-110 transition-transform" />
                   <h5 className="font-bold text-sm text-slate-900 dark:text-white">Target Roles</h5>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    Full-Stack Developer & Software Engineer (Intern / Junior)
+                    Software Engineer (Intern / Associate / Junior)
                   </p>
                 </div>
               </Reveal>
