@@ -25,7 +25,7 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   const fullName = profile?.fullName || 'Nusara Nuwanupul';
-  const headline = profile?.headline || 'Full-Stack Developer & Software Engineer | CS Undergraduate';
+  const headline = profile?.headline || 'Software Engineer | CS Undergraduate';
   const email = profile?.email || 'nusarabiz@gmail.com';
   const location = profile?.location || 'Matara, Sri Lanka';
   const phone = profile?.phone || '+94771497641';
