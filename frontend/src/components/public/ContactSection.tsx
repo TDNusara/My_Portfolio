@@ -59,7 +59,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
         <SectionHeading
           badge="LET'S CONNECT"
           title="Get In Touch"
-          subtitle="Hiring for a Full-Stack Developer or Software Engineering role? Feel free to reach out to discuss opportunities or technical collaborations."
+          subtitle="Hiring for a Software Engineering role? Feel free to reach out to discuss opportunities or technical collaborations."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
@@ -70,7 +70,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                 Contact Information
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                Actively seeking Full-Stack Development and Software Engineering roles (remote, hybrid, or onsite). Open to interviews, internships, and engineering collaborations.
+                Actively seeking Software Engineering roles (remote, hybrid, or onsite). Open to interviews, internships, and engineering collaborations.
               </p>
 
               <div className="space-y-4 text-sm">
@@ -183,7 +183,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     required
                     value={formData.subject}
                     onChange={handleChange}
-                    placeholder="Software Engineering Role / Full-Stack Opportunity / Inquiry"
+                    placeholder="Software Engineering Role / Opportunity / Inquiry"
                     className="w-full px-4 py-3 rounded-xl text-sm bg-slate-50 dark:bg-[#070A12] border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-brand-500 transition-all"
                   />
                 </div>
