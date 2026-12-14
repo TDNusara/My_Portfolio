@@ -20,8 +20,8 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-2">
             <Logo />
             <p className="mt-4 text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed">
-              Full-Stack Developer & Computer Science Undergraduate at Uva Wellassa University.
-              Actively seeking Software Engineering and Full-Stack Development opportunities.
+              Aspiring Software Engineer & Computer Science Undergraduate at Uva Wellassa University.
+              Actively seeking Software Engineering internships and junior engineering opportunities.
             </p>
             <div className="flex items-center gap-2 mt-4 text-xs font-mono text-slate-500">
               <MapPin className="w-3.5 h-3.5 text-brand-500" />
