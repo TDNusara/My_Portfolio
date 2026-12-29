@@ -14,4 +14,14 @@ export const ENV = {
     API_KEY: process.env.CLOUDINARY_API_KEY || '',
     API_SECRET: process.env.CLOUDINARY_API_SECRET || '',
   },
+  EMAIL: {
+    NOTIFY_TO: process.env.NOTIFY_EMAIL || '',
+    FROM: process.env.EMAIL_FROM || '',
+    RESEND_API_KEY: process.env.RESEND_API_KEY || '',
+    BREVO_API_KEY: process.env.BREVO_API_KEY || '',
+    SMTP_HOST: process.env.SMTP_HOST || '',
+    SMTP_PORT: parseInt(process.env.SMTP_PORT || '587', 10) || 587,
+    SMTP_USER: process.env.SMTP_USER || '',
+    SMTP_PASS: process.env.SMTP_PASS || '',
+  },
 };
