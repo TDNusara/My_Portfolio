@@ -62,6 +62,8 @@ You can either deploy using the root [render.yaml](../render.yaml) Blueprint (**
    | `CLOUDINARY_CLOUD_NAME` | *Optional — Cloudinary cloud name* |
    | `CLOUDINARY_API_KEY` | *Optional — Cloudinary API key* |
    | `CLOUDINARY_API_SECRET` | *Optional — Cloudinary API secret* |
+   | `NOTIFY_EMAIL` | `nusarabiz@gmail.com` *(recipient for contact form alerts)* |
+   | `RESEND_API_KEY` | *Free Resend API key (uses HTTPS port 443, works on Render Free)* |
 4. Trigger deploy and copy your Render URL (e.g. `https://nsr-portfolio-api.onrender.com`).
 5. **One-time initial database seed:** Once the service is live (so `start:render` has pushed the Prisma schema to Neon), open Render **Shell** and run `npm run prisma:seed` **once** (or migrate your local PostgreSQL data into Neon). Do **not** run `prisma:seed` on every restart, as it resets seeded sections.
 
