@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import prisma from '../config/prisma';
+import { ENV } from '../config/env';
 import { ApiResponse } from '../utils/apiResponse';
+import { sendContactNotificationEmail } from '../utils/email';
 
 export const createMessage = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -14,6 +16,34 @@ export const createMessage = async (req: Request, res: Response): Promise<void> 
         message,
       },
     });
+
+    // Notify portfolio owner asynchronously so visitor form submission never blocks or fails on email delivery
+    void (async () => {
+      try {
+        let recipientEmail = ENV.EMAIL.NOTIFY_TO;
+        if (!recipientEmail) {
+          const profile = await prisma.profile.findFirst({ select: { email: true } });
+          recipientEmail = profile?.email || 'nusarabiz@gmail.com';
+        }
+
+        const result = await sendContactNotificationEmail({
+          toEmail: recipientEmail,
+          senderName,
+          senderEmail,
+          subject,
+          message,
+          createdAt: contactMessage.createdAt,
+        });
+
+        if (result.sent) {
+          console.log(`📧 [Contact Alert] Sent to ${recipientEmail} via ${result.provider}`);
+        } else {
+          console.warn(`⚠️ [Contact Alert] ${result.reason}`);
+        }
+      } catch (notifyErr: any) {
+        console.error('❌ [Contact Alert] Failed to send notification email:', notifyErr?.message || notifyErr);
+      }
+    })();
 
     ApiResponse.created(
       res,
