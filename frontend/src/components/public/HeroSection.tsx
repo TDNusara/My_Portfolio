@@ -93,7 +93,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      className="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden bg-gradient-to-b from-slate-100/70 via-slate-50 to-slate-50 dark:from-[#080D1A] dark:via-[#0B0F19] dark:to-[#0B0F19]"
+      className="relative pt-24 pb-14 sm:pt-36 sm:pb-24 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-slate-100/70 via-slate-50 to-slate-50 dark:from-[#080D1A] dark:via-[#0B0F19] dark:to-[#0B0F19]"
     >
       {/* Layer 1: Crisp architectural grid panning horizontally with radial edge fade */}
       <div
@@ -150,32 +150,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
       {/* Main Content (Preserved Original Structure & Copy) */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div key={heroReplayKey} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div key={heroReplayKey} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Headlines & Call to Actions */}
           <div className="lg:col-span-7 text-center lg:text-left">
             {/* Status pill */}
             <div
-              className="hero-slide-right inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium text-brand-600 dark:text-brand-300 bg-brand-500/10 border border-brand-500/20 mb-6 backdrop-blur-sm"
+              className="hero-slide-right inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 max-w-full px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-medium text-brand-600 dark:text-brand-300 bg-brand-500/10 border border-brand-500/20 mb-5 sm:mb-6 backdrop-blur-sm"
               style={{ animationDelay: '60ms' }}
             >
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Seeking Software Engineering Roles</span>
-              <span className="text-slate-400 dark:text-slate-600">|</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                <span>Seeking Software Engineering Roles</span>
+              </span>
+              <span className="hidden sm:inline text-slate-400 dark:text-slate-600">|</span>
               <span className="flex items-center gap-1 text-slate-600 dark:text-slate-400">
-                <MapPin className="w-3 h-3 text-brand-500" />
+                <MapPin className="w-3 h-3 text-brand-500 shrink-0" />
                 {location}
               </span>
             </div>
 
             <h1
-              className="hero-slide-right text-4xl sm:text-6xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.1]"
+              className="hero-slide-right text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15] sm:leading-[1.1]"
               style={{ animationDelay: '140ms' }}
             >
               Hi, I'm <span className="gradient-text">{fullName}</span>
             </h1>
 
             <p
-              className="hero-slide-right mt-4 text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-200"
+              className="hero-slide-right mt-3 sm:mt-4 text-lg sm:text-2xl font-semibold text-slate-700 dark:text-slate-200"
               style={{ animationDelay: '210ms' }}
             >
               {headline}
@@ -198,12 +200,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
             {/* CTAs and Links */}
             <div
-              className="hero-slide-right mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4"
+              className="hero-slide-right mt-7 sm:mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4"
               style={{ animationDelay: '360ms' }}
             >
               <a
                 href="#projects"
-                className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center gap-2 group"
+                className="w-full sm:w-auto px-6 py-3 sm:py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-2 group"
               >
                 <span>View My Work</span>
                 <ArrowDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform" />
@@ -211,7 +213,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
 
               <a
                 href="#contact"
-                className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center gap-2"
+                className="flex-1 sm:flex-initial px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl font-semibold text-sm bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-2"
               >
                 <Mail className="w-4 h-4 text-brand-500" />
                 <span>Contact Me</span>
@@ -222,7 +224,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-brand-500/40 hover:border-brand-500 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center gap-2 shadow-sm"
+                  className="flex-1 sm:flex-initial px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-brand-500/40 hover:border-brand-500 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   <FileText className="w-4 h-4 text-brand-500" />
                   <span>View CV</span>
@@ -231,14 +233,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                 <button
                   type="button"
                   onClick={() => setCvModalOpen(true)}
-                  className="px-6 py-3.5 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-brand-500/40 hover:border-brand-500 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center gap-2 shadow-sm"
+                  className="flex-1 sm:flex-initial px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl font-semibold text-sm bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm hover:bg-white dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-brand-500/40 hover:border-brand-500 hover:-translate-y-1 active:translate-y-0 transition-all flex items-center justify-center gap-2 shadow-sm"
                 >
                   <FileText className="w-4 h-4 text-brand-500" />
                   <span>View CV</span>
                 </button>
               )}
 
-              <div className="flex items-center gap-2.5 ml-2">
+              <div className="flex items-center justify-center gap-2.5 w-full sm:w-auto sm:ml-2 pt-1 sm:pt-0">
                 <a
                   href={githubUrl}
                   target="_blank"
@@ -294,10 +296,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
             >
-              <div className="w-[370px] h-[370px] sm:w-[440px] sm:h-[440px] rounded-full border border-dashed border-brand-500/20 dark:border-brand-400/20 animate-spin-slow flex items-start justify-center">
+              <div className="w-[270px] h-[270px] sm:w-[440px] sm:h-[440px] rounded-full border border-dashed border-brand-500/20 dark:border-brand-400/20 animate-spin-slow flex items-start justify-center">
                 <span className="w-2.5 h-2.5 -mt-1.5 rounded-full bg-brand-400 shadow-[0_0_12px_#22d3ee]" />
               </div>
-              <div className="absolute w-[290px] h-[290px] sm:w-[340px] sm:h-[340px] rounded-full border border-accent-purple/20 dark:border-accent-purple/25 animate-spin-reverse-slow flex items-end justify-center">
+              <div className="absolute w-[210px] h-[210px] sm:w-[340px] sm:h-[340px] rounded-full border border-accent-purple/20 dark:border-accent-purple/25 animate-spin-reverse-slow flex items-end justify-center">
                 <span className="w-2 h-2 -mb-1 rounded-full bg-accent-purple shadow-[0_0_12px_#8b5cf6]" />
               </div>
             </div>
@@ -311,7 +313,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                 <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brand-500 to-accent-purple opacity-35 blur-xl group-hover:opacity-75 transition duration-700 animate-pulse-slow"></div>
 
                 {/* Developer Terminal Box */}
-                <div className="relative rounded-2xl bg-white/95 dark:bg-[#0E1526]/95 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl backdrop-blur-xl transition-transform duration-300 group-hover:scale-[1.015]">
+                <div className="relative rounded-2xl bg-white/95 dark:bg-[#0E1526]/95 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-2xl backdrop-blur-xl transition-transform duration-300 group-hover:scale-[1.015]">
                   {/* Window header */}
                   <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                     <div className="flex items-center gap-2">
@@ -327,7 +329,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                   </div>
 
                   {/* Profile snippet content */}
-                  <div className="mt-5 space-y-4 font-mono text-xs sm:text-sm">
+                  <div className="mt-4 sm:mt-5 space-y-3.5 sm:space-y-4 font-mono text-[11px] sm:text-sm">
                     <div className="text-slate-600 dark:text-slate-400 flex items-center">
                       <span>
                         <span className="text-brand-500 font-bold">$</span> cat developer.config.ts
@@ -335,7 +337,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ profile }) => {
                       <span className="inline-block w-2 h-4 ml-1.5 bg-brand-400 animate-blink" />
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200/80 dark:border-slate-800/80 space-y-2 text-slate-700 dark:text-slate-300">
+                    <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-[#070A12] border border-slate-200/80 dark:border-slate-800/80 space-y-1.5 sm:space-y-2 text-slate-700 dark:text-slate-300 break-words">
                       <p><span className="text-accent-purple font-semibold">name</span>: <span className="text-emerald-500">'Nusara Nuwanupul'</span>,</p>
                       <p><span className="text-accent-purple font-semibold">targetRole</span>: <span className="text-brand-400">'Software Engineer (Intern / Junior)'</span>,</p>
                       <p><span className="text-accent-purple font-semibold">university</span>: <span className="text-emerald-500">'Uva Wellassa University'</span>,</p>
