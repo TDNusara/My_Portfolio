@@ -27,11 +27,11 @@ export const HomePage: React.FC = () => {
   } = usePortfolio();
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 flex flex-col overflow-x-hidden">
       <ScrollProgress />
       <Navbar />
 
-      <main className="flex-1">
+      <main className="flex-1 overflow-x-hidden">
         <HeroSection profile={profile} />
         <TechMarquee />
         <AboutSection profile={profile} />
