@@ -37,7 +37,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
       : projects.filter((p) => p.category.toLowerCase() === selectedCategory.toLowerCase());
 
   return (
-    <section id="projects" className="py-24">
+    <section id="projects" className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="PORTFOLIO HIGHLIGHTS"
@@ -46,12 +46,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
         />
 
         {/* Dynamic Category Filter */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-12">
           {activeCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+              className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                 selectedCategory === cat
                   ? 'bg-brand-500 text-white shadow-md shadow-brand-500/25'
                   : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
@@ -72,7 +72,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {filteredProjects.map((project, idx) => (
               <Reveal key={project.id} delay={Math.min(idx * 90, 360)} className="flex">
               <div
