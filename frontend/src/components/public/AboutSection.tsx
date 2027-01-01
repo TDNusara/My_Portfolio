@@ -19,7 +19,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
     ];
 
   return (
-    <section id="about" className="py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60">
+    <section id="about" className="py-16 sm:py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="GET TO KNOW ME"
@@ -42,9 +42,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
 
             <div className="space-y-4">
               {/* Leadership & Community Highlight */}
-              <div className="p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+              <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-brand-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                 <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
-                  <Shield className="w-5 h-5 text-brand-500" />
+                  <Shield className="w-5 h-5 text-brand-500 shrink-0" />
                   Leadership & Community Involvement
                 </h4>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -53,9 +53,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
               </div>
 
               {/* Dual Identity Highlight */}
-              <div className="p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+              <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                 <h4 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-2">
-                  <Award className="w-5 h-5 text-amber-500" />
+                  <Award className="w-5 h-5 text-amber-500 shrink-0" />
                   The Karate Mindset in Software Engineering
                 </h4>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -73,7 +73,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ profile }) => {
                 <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-brand-500/20 blur-3xl" />
                 <div className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-accent-purple/20 blur-3xl" />
 
-                <div className="relative flex-1 pt-3 px-6 flex justify-center items-end min-h-[260px] max-h-[340px]">
+                <div className="relative flex-1 pt-3 px-4 sm:px-6 flex justify-center items-end min-h-[220px] sm:min-h-[260px] max-h-[340px]">
                   <img
                     src="/My%20pic.png"
                     alt={profile?.fullName || 'Nusara Nuwanupul'}
