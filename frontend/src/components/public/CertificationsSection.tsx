@@ -65,7 +65,7 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
   return (
     <section
       id="certifications"
-      className="py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60"
+      className="py-16 sm:py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -264,13 +264,13 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
       {previewCert && previewInfo && (
         <div
           onClick={() => setPreviewCert(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/80 backdrop-blur-sm animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-white dark:bg-[#0E1526] rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl animate-scale-in"
+            className="relative max-w-4xl w-full my-4 sm:my-0 bg-white dark:bg-[#0E1526] rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl animate-scale-in"
           >
-            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+            <div className="flex items-center justify-between gap-2 sm:gap-4 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 dark:border-slate-800">
               <div className="min-w-0">
                 <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate">
                   {previewCert.name}
@@ -282,9 +282,10 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                   href={previewInfo.openUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-500/10 text-brand-500 hover:bg-brand-500/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 rounded-xl text-xs font-semibold bg-brand-500/10 text-brand-500 hover:bg-brand-500/20 transition-colors"
                 >
-                  <span>Open in New Tab</span>
+                  <span className="hidden sm:inline">Open in New Tab</span>
+                  <span className="sm:hidden">Open</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <button
@@ -297,16 +298,16 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                 </button>
               </div>
             </div>
-            <div className="p-4 bg-slate-100 dark:bg-[#070A12] flex flex-col items-center justify-center">
+            <div className="p-3 sm:p-4 bg-slate-100 dark:bg-[#070A12] flex flex-col items-center justify-center">
               {previewInfo.kind === 'pdf' || (previewInfo.kind === 'google-drive' && !pdfModalError) ? (
                 pdfBlobUrl ? (
                   <iframe
                     src={pdfBlobUrl}
                     title={previewCert.name}
-                    className="w-full h-[72vh] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"
+                    className="w-full h-[62vh] sm:h-[72vh] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"
                   />
                 ) : pdfModalError ? (
-                  <div className="w-full h-64 flex flex-col items-center justify-center gap-3 text-center">
+                  <div className="w-full h-56 sm:h-64 flex flex-col items-center justify-center gap-3 text-center px-4">
                     <FileText className="w-8 h-8 text-slate-400" />
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Unable to embed this PDF directly. Click below to open it in a new tab.
@@ -322,7 +323,7 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                     </a>
                   </div>
                 ) : (
-                  <div className="w-full h-[72vh] flex items-center justify-center text-xs font-mono text-slate-500">
+                  <div className="w-full h-[62vh] sm:h-[72vh] flex items-center justify-center text-xs font-mono text-slate-500">
                     Loading certificate preview...
                   </div>
                 )
@@ -330,7 +331,7 @@ export const CertificationsSection: React.FC<CertificationsSectionProps> = ({ ce
                 <iframe
                   src={previewInfo.previewEmbedUrl}
                   title={previewCert.name}
-                  className="w-full h-[72vh] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"
+                  className="w-full h-[62vh] sm:h-[72vh] rounded-xl border border-slate-200 dark:border-slate-800 bg-white"
                   allow="autoplay"
                 />
               ) : (
