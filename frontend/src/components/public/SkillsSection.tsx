@@ -88,7 +88,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
   return (
     <section
       id="skills"
-      className="py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60"
+      className="py-16 sm:py-24 bg-slate-50/50 dark:bg-[#070A12]/50 border-y border-slate-200/60 dark:border-slate-800/60"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -98,7 +98,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
         />
 
         {/* Category switcher pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-12">
           {categories.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeCategory === cat.key;
@@ -106,7 +106,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
               <button
                 key={cat.key}
                 onClick={() => setActiveCategory(cat.key)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                   isActive
                     ? 'bg-brand-500 text-white shadow-md shadow-brand-500/25'
                     : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
