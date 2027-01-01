@@ -16,14 +16,14 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
 }) => {
   return (
     <Reveal direction="up" duration={550}>
-      <div className={`mb-12 ${centered ? 'text-center mx-auto max-w-2xl' : 'text-left'}`}>
+      <div className={`mb-8 sm:mb-12 ${centered ? 'text-center mx-auto max-w-2xl' : 'text-left'}`}>
         {badge && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium text-brand-600 dark:text-brand-400 bg-brand-500/10 border border-brand-500/20 mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-mono font-medium text-brand-600 dark:text-brand-400 bg-brand-500/10 border border-brand-500/20 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
             {badge}
           </div>
         )}
-        <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {title}
         </h2>
         <div
@@ -33,7 +33,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           }`}
         />
         {subtitle && (
-          <p className="mt-4 text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
             {subtitle}
           </p>
         )}
