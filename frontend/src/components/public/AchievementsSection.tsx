@@ -24,7 +24,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ achiev
       : achievements.filter((a) => a.category.toLowerCase() === filterCategory.toLowerCase());
 
   return (
-    <section id="achievements" className="py-24">
+    <section id="achievements" className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="HONORS & MILESTONES"
@@ -33,12 +33,12 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({ achiev
         />
 
         {/* Category Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-12">
           {activeCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setFilterCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+              className={`px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
                 filterCategory === cat
                   ? 'bg-brand-500 text-white shadow-md shadow-brand-500/25'
                   : 'bg-white dark:bg-[#111827] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800'
