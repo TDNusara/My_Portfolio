@@ -54,7 +54,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
   const linkedin = rawLinkedin.startsWith('http') ? rawLinkedin : `https://${rawLinkedin}`;
 
   return (
-    <section id="contact" className="py-24">
+    <section id="contact" className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="LET'S CONNECT"
@@ -62,10 +62,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
           subtitle="Hiring for a Software Engineering role? Feel free to reach out to discuss opportunities or technical collaborations."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 max-w-5xl mx-auto">
           {/* Left: Contact Info Cards */}
           <Reveal direction="right" delay={80} className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/40 transition-all duration-300">
+            <div className="p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500/40 transition-all duration-300">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
                 Contact Information
               </h3>
@@ -125,7 +125,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
 
           {/* Right: Interactive Contact Form */}
           <Reveal direction="left" delay={160} className="lg:col-span-7">
-            <div className="p-8 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-[#0E1526] border border-slate-200 dark:border-slate-800 shadow-sm">
               <form onSubmit={handleSubmit} className="space-y-5">
                 {success && (
                   <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm flex items-center gap-2.5">
