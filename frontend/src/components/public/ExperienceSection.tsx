@@ -10,7 +10,7 @@ interface ExperienceSectionProps {
 
 export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experiences }) => {
   return (
-    <section id="experience" className="py-24">
+    <section id="experience" className="py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="PROFESSIONAL BACKGROUND"
