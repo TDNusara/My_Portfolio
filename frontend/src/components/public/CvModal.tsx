@@ -39,25 +39,26 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto bg-black/75 backdrop-blur-sm animate-fade-in"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl bg-white dark:bg-[#0E1526] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8 animate-scale-in"
+        className="relative w-full max-w-4xl bg-white dark:bg-[#0E1526] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-4 sm:my-8 animate-scale-in"
       >
         {/* Top Action Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#080C16]">
-          <span className="font-mono text-xs font-semibold text-brand-500 uppercase tracking-wider">
-            Curriculum Vitae — {fullName}
+        <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-6 sm:py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#080C16]">
+          <span className="font-mono text-[11px] sm:text-xs font-semibold text-brand-500 uppercase tracking-wider truncate">
+            CV — {fullName}
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 rounded-xl text-xs font-semibold bg-brand-500 hover:bg-brand-600 text-white transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <span className="hidden sm:inline">Print / Save PDF</span>
+              <span className="sm:hidden">Save PDF</span>
             </button>
             <button
               type="button"
@@ -71,7 +72,7 @@ export const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* CV Body */}
-        <div className="p-6 sm:p-10 space-y-8 max-h-[80vh] overflow-y-auto text-slate-700 dark:text-slate-300">
+        <div className="p-4 sm:p-10 space-y-6 sm:space-y-8 max-h-[82vh] overflow-y-auto text-slate-700 dark:text-slate-300">
           {/* Header */}
           <div className="border-b border-slate-200 dark:border-slate-800 pb-6">
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
